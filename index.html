@@ -11,6 +11,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans KR",system-ui,sans-serif;font-size:14px}
 #app{max-width:520px;margin:0 auto;padding:10px}
+#ver{position:fixed;right:8px;bottom:calc(6px + env(safe-area-inset-bottom,0px));font-size:11px;color:var(--sub);opacity:.75;pointer-events:none;z-index:5}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}
@@ -44,6 +45,7 @@ button:disabled{opacity:.4;cursor:default}
 </style>
 </head>
 <body>
+<div id="ver">v0.1</div>
 <div id="app">
  <div class="card">
   <div class="row"><h1 id="realm">삼류 · Lv.1</h1><div style="color:var(--gold)">은화 <b id="silver">0</b></div></div>
