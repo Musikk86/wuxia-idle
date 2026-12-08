@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>무협 방치형 RPG 프로토타입</title>
+<meta name="claude:search" content="무협 테마의 방치형 RPG 웹 프로토타입. 캐릭터가 자동으로 몬스터와 싸우고 경험치와 은화를 모아 경지, 능력치, 무공, 장비를 키운다. 오프라인 보상과 자동 저장 포함. 어두운 먹물 풍 UI이며 이미지 없이 도형만 사용한다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#14110f;--panel:#201b17;--line:#3a3028;--tx:#eadfce;--sub:#a39684;--gold:#e0b25a;--red:#c9483a;--grn:#5fa86a;--blu:#5a8fd0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#efe6d6;--panel:#fbf6ea;--line:#cfc1a8;--tx:#2a221a;--sub:#7a6b58;--gold:#9a6a10;--red:#b23a2c;--grn:#2f7a3c;--blu:#2c64a8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans KR",system-ui,sans-serif;font-size:14px}
+#app{max-width:520px;margin:0 auto;padding:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0}
+.sub{color:var(--sub);font-size:12px}
+h1{font-size:16px;margin:0 0 6px}
+#arena{position:relative;height:200px;overflow:hidden;background:linear-gradient(var(--bg),var(--panel));border-radius:10px;border:1px solid var(--line)}
+#ground{position:absolute;left:50%;top:58%;width:300px;height:300px;margin:-150px 0 0 -150px;transform:scaleY(.5) rotate(45deg);background:repeating-conic-gradient(var(--line) 0 25%,transparent 0 50%) 0 0/50px 50px;opacity:.7;border:2px solid var(--line)}
+.unit{position:absolute;bottom:36px;width:70px;text-align:center;transition:left .25s}
+.unit .hp{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:4px}
+.unit .hp i{display:block;height:100%}
+.body{width:34px;height:52px;margin:0 auto;border-radius:16px 16px 6px 6px;position:relative}
+.body:before{content:"";position:absolute;top:-14px;left:7px;width:20px;height:20px;border-radius:50%;background:inherit;filter:brightness(1.2)}
+#pl{left:100px}#pl .body{background:var(--blu)}
+#mo{left:calc(100% - 130px)}#mo .body{background:var(--red)}
+#mo.boss .body{width:48px;height:72px;background:#7a2a8a}
+.bubble{position:absolute;right:calc(100% - 2px);top:10px;display:none;white-space:nowrap;background:var(--panel);border:1px solid var(--gold);color:var(--gold);border-radius:10px;padding:2px 8px;font-size:12px;font-weight:700}.bubble:after{content:"";position:absolute;right:-5px;top:7px;border:5px solid transparent;border-right:0;border-left-color:var(--gold)}.bubble.show{display:block;animation:bub 1.2s forwards}@keyframes bub{0%{opacity:0;transform:scale(.7)}15%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+.hit{animation:hit .15s}
+@keyframes hit{50%{transform:translateX(6px);filter:brightness(2)}}
+.dmg{position:absolute;font-weight:700;pointer-events:none;animation:fl .8s forwards;text-shadow:0 1px 2px #000}
+@keyframes fl{to{transform:translateY(-34px);opacity:0}}
+#tabs{display:flex;gap:4px;margin-bottom:8px}
+#tabs button{flex:1;padding:8px 2px;font-size:13px}
+button{background:var(--line);color:var(--tx);border:0;border-radius:8px;padding:8px;font:inherit;cursor:pointer}
+button.on{background:var(--gold);color:#1a1209}
+button:disabled{opacity:.4;cursor:default}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.item button{min-width:96px}
+#log{height:84px;overflow:auto;font-size:12px;color:var(--sub)}
+</style>
+</head>
+<body>
+<div id="app">
+ <div class="card">
+  <div class="row"><h1 id="realm">삼류 · Lv.1</h1><div style="color:var(--gold)">은화 <b id="silver">0</b></div></div>
+  <div class="bar"><i id="expb" style="background:var(--gold)"></i></div>
+  <div class="row sub"><span id="exptx"></span><span id="stat"></span></div>
+ </div>
+ <div class="card">
+  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px"><button id="sp" style="padding:4px 10px">◀</button><b id="sel">1단계</b><button id="sn" style="padding:4px 10px">▶</button><button id="go" style="padding:4px 10px">이동</button><button id="hold" style="padding:4px 10px">반복 ON</button><span class="sub" id="seldrop"></span></div>
+  <div class="row"><b id="stage">1단계</b><span class="sub" id="kills"></span><button id="spd" style="padding:4px 10px">x1</button></div>
+  <div id="arena"><div id="ground"></div>
+   <div class="unit" id="pl"><div class="hp"><i id="php" style="background:var(--grn)"></i></div><div class="body"></div><div class="sub" id="phptx"></div><div class="bubble" id="bub"></div></div>
+   <div class="unit" id="mo"><div class="hp"><i id="mhp" style="background:var(--red)"></i></div><div class="body"></div><div class="sub" id="mname"></div></div>
+  </div>
+ </div>
+ <div id="tabs"></div>
+ <div class="card" id="panel"></div>
+ <div class="card"><div id="log"></div></div>
+ <div class="row" style="margin-bottom:20px"><button id="reset">초기화</button><span class="sub">2.5D 무협 방치형 RPG · 웹 프로토타입</span></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const REALMS=["삼류","이류","일류","절정","초절정","화경","현경","생사경"];
+const MON=["들개","산적","독사","낭인","흑풍채 무사","혈랑","마교 졸개"];
+const BOSS=["산채 두목","독곡 장로","혈교 호법","마교 장로"];
+const UPS=[["atk","공력 수련","공격력 +3",30],["hp","체력 단련","체력 +20",25],["def","호신 수련","방어력 +1.5",40],["crit","치명 수련","치명타 확률 +0.1%",60],["cd","극검 수련","치명타 피해 +0.1% (기본 2배에 곱연산)",60],["zj","주천 수련","주천 경험치 획득량 +0.01%",80]];
+const EQ=[["무기",["녹슨 검","철검","청강검","현철검","명검"],80],["방어구",["천 옷","가죽 갑","철갑","현철갑","보갑"],80],["장신구",["나무 부적","옥패","은 패","금 패","영옥"],120]];
+const SK=[["일양지","","d",4,200,0,2,.3],["태극운기","","h",8,1500,0,.2,.05],["천검기","","d",7,8000,0,3.5,.5],["삼재검법","","d",3,150,0,1.8,.25],["금강권","","d",5,2000,1,3,.4],["매화검법","","d",6,15000,2,4.5,.6],["흡성대법","","v",8,120000,3,4,.5],["강기장","","d",9,1e6,4,8,1],["태허신공","","h",12,8e6,5,.4,.05],["무극검","","d",10,6e7,6,15,2],["천지개벽","","d",12,5e8,7,30,4]];
+const UPV=[3,20,1.5,.1,.1,.01],UPU=["","","","%","%","%"];const fmtv=i=>{const v=S.up[UPS[i][0]]*UPV[i];return(Number.isInteger(v)?v:v.toFixed(i===5?2:1))+UPU[i]};let sel=1;const RM=[1,1.5,2.2,3.3,5,7.5,11,16];const RT=["연체","명상"],RNM=["무사","법사"],RP=[1,2,3,4,5,6,8];const ZJ=100,PZ=[6,12,24,48,96,192,384];const zjV=()=>ZJ*(1+S.up.zj*.0001),zjN=r=>ZJ*PZ[r],zjRate=()=>zjV()/600;function addRx(sec){const r=S.rt[S.route];if(r>=7)return;S.rx[S.route]=Math.min(zjN(r),S.rx[S.route]+zjRate()*sec)}const rf=()=>{const s=S.rt[S.route]+1;return S.route===0?{a:1+.1*s,h:1+.3*s,d:1+.3*s,sp:1,cd:1,cr:0}:{a:1,h:1,d:1,sp:1+.3*s,cd:1-.03*s,cr:.5*s}};const eff=(i,r)=>{const s=r+1;return i===0?"체력 +"+30*s+"% · 방어력 +"+30*s+"% · 공격력 +"+10*s+"%":"무공 위력 +"+30*s+"% · 무공 쿨타임 -"+3*s+"% · 치명타 확률 +"+(.5*s).toFixed(1)+"%"};const dropInfo=t=>{const k=Math.min(6,Math.floor((t-1)/5)),o=[MATS[k]+" 3.3%"];if(k>=1)o.push(MATS[k-1]+" 1.7%");if(k>=2)o.push(MATS[k-2]+" 1.7%");const u=Math.min(9,Math.floor((t-1)/5)),s=[STN[u]+" 3%"];if(u>=1)s.push(STN[u-1]+" 1.5%");if(u>=2)s.push(STN[u-2]+" 1.5%");return o.join(" · ")+" / 강화석 "+s.join(" · ")+(t%5===0?" · 보스 확정":"")};const STN=["철석","동석","은석","금석","청강석","현철석","운철석","천외운석","성신석","혼원석"],CH=[50,45,40,35,30,25,20,15,10,5],EMAX=100,ESTAT=[6,30,4],ESN=["공격력","체력","방어력"];const eqR=n=>Math.floor((n-1)/10);const eqN=n=>(3+(n-1)%10)*(1+Math.floor(eqR(n)/3));const KEY="wuxiaIdleV1";
+const fresh=()=>({lv:1,exp:0,silver:0,stage:1,kills:0,up:{atk:0,hp:0,def:0,crit:0,cd:0,zj:0},realm:0,bonus:0,max:1,hold:true,stn:[0,0,0,0,0,0,0,0,0,0],eqb:[0,0,0],rt:[0,0],rx:[0,0],route:0,mats:[0,0,0,0,0,0,0],pills:[0,0,0,0,0,0,0],use:false,btUntil:0,eq:[0,0,0],sk:SK.map(()=>0),t:Date.now()});
+let S=fresh(),speed=1,tab=0,php=0,mhp=0,mmax=1,boss=false,pT=0,mT=0,cd=SK.map(()=>0),last=Date.now();
+function load(){try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r);S=Object.assign(fresh(),d);S.up=Object.assign({atk:0,hp:0,def:0,crit:0,cd:0,zj:0},S.up);S.sk=SK.map((_,i)=>S.sk[i]||0);if(d.realm===undefined)S.realm=Math.min(7,Math.floor((S.lv-1)/10))}}catch(e){}}
+function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function fmt(n){n=Math.floor(n);if(n>=1e8)return(n/1e8).toFixed(1)+"억";if(n>=1e4)return(n/1e4).toFixed(1)+"만";return n.toLocaleString()}
+const BANDS=[[10,1.25],[25,1.162],[40,1.108],[55,1.081],[100,1.045],[200,1.027],[400,1.009]],NEED=[0];{let n=20;for(let l=1;l<=3000;l++){NEED[l]=Math.max(1,Math.floor(n));n*=(BANDS.find(b=>l<b[0])||[0,1.009])[1]}}const need=l=>NEED[Math.min(l,3000)];
+const realmOf=()=>REALMS[S.realm];const cap=()=>S.realm>=7?1e9:[10,25,40,55,100,200,400][S.realm];const BT=[70,50,35,20,10,5,1],BC=[300,3000,30000,3e5,3e6,3e7,3e8],BCD=[30,60,120,240,480,900,1800],MATS=["백초","영지","설삼","하수오","화령초","설련","선천영기"],PN=[100,150,200,250,300,400,500],PS=[200,2000,2e4,2e5,2e6,2e7,2e8],PB=[10,8,6,5,4,3,2];const pillOn=()=>S.use&&S.pills[S.realm]>0;const btChance=()=>Math.min(100,BT[S.realm]+S.bonus+(pillOn()?PB[S.realm]:0));const tier=()=>Math.min(6,Math.floor((S.stage-1)/5));const critC=()=>S.up.crit*.1+rf().cr;const critM=()=>2*(1+S.up.cd*.001);const critD=()=>critM()*100;
+const st=()=>{const m=RM[S.realm],f=rf();return{atk:(8+S.up.atk*3+S.lv*2+S.eq[0]*6)*m*f.a,max:(100+S.up.hp*20+S.lv*10+S.eq[1]*30)*m*f.h,def:(S.up.def*1.5+S.eq[2]*4)*m*f.d}};
+const mAtk=()=>5*Math.pow(1.15,S.stage-1)*(boss?1.6:1);
+const sRew=()=>Math.floor(5*Math.pow(1.15,S.stage-1))*(boss?5:1);
+const eRew=()=>Math.floor(6*Math.pow(1.12,S.stage-1))*(boss?4:1);
+function log(t){const l=$("log");l.insertAdjacentHTML("afterbegin","<div>"+t+"</div>");while(l.children.length>40)l.lastChild.remove()}
+function spawn(){boss=S.stage%5===0&&S.kills===9;mmax=mhp=Math.floor(30*Math.pow(1.2,S.stage-1)*(boss?4:1));
+ $("mo").classList.toggle("boss",boss);
+ $("mname").textContent=boss?BOSS[Math.min(3,S.stage/5-1|0)]:MON[(S.stage+S.kills)%MON.length];mT=0}
+function say(n){const b=$("bub");b.textContent=n;b.classList.remove("show");void b.offsetWidth;b.classList.add("show")}
+function pop(id,txt,col){const a=$("arena"),u=$(id);const s=document.createElement("span");s.className="dmg";s.textContent=txt;s.style.color=col;
+ s.style.left=(u.offsetLeft+15)+"px";s.style.top="60px";a.appendChild(s);setTimeout(()=>s.remove(),800);u.firstElementChild.nextElementSibling.classList.add("hit");setTimeout(()=>u.firstElementChild.nextElementSibling.classList.remove("hit"),150)}
+function gain(exp,silver){S.silver+=silver;S.exp+=exp;let up=false;while(S.exp>=need(S.lv)&&S.lv<cap()){S.exp-=need(S.lv);S.lv++;up=true}if(S.lv>=cap()&&S.exp>need(S.lv)){S.exp=need(S.lv);if(!S.capLog){S.capLog=1;log("경지의 벽에 도달! 돌파 탭에서 돌파하세요")}}
+ if(up){php=st().max;log("레벨 상승! Lv."+S.lv)}}
+function hitM(d,col){let t;if(Math.random()*100<critC()){d*=critD()/100;t=fmt(d)+"!";col="#ff5ac8"}else t=fmt(d);mhp-=d;pop("mo",t,col);if(mhp<=0)kill()}
+function drop(){const t=tier(),o=[];const roll=(k,p,n)=>{if(k<0||k>6)return;if(boss||Math.random()<p){const c=boss?n+1+Math.floor(Math.random()*2):1+(Math.random()<.3?1:0);S.mats[k]+=c;o.push(MATS[k]+" x"+c)}};roll(t,.1/3,2);roll(t-1,.05/3,1);roll(t-2,.05/3,1);const u=Math.min(9,Math.floor((S.stage-1)/5)),rs=(k,p,n)=>{if(k<0)return;if(boss||Math.random()<p){const c=boss?n+1+Math.floor(Math.random()*2):1+(Math.random()<.3?1:0);S.stn[k]+=c;o.push(STN[k]+" x"+c)}};rs(u,.03,2);rs(u-1,.015,1);rs(u-2,.015,1);if(o.length)log("획득: "+o.join(", "))}
+function kill(){const e=eRew(),s=sRew();log((boss?"보스 처치! ":"")+$("mname").textContent+" 처치 +"+fmt(s)+" 은화, +"+fmt(e)+" 경험");
+ gain(e,s);drop();S.kills++;if(S.kills>=10){S.kills=0;if(!(S.hold&&S.stage<S.max)){S.stage++;S.max=Math.max(S.max,S.stage);log("단계 "+S.stage+" 진입")}}spawn()}
+function tick(dt){const p=st(),f=rf();pT+=dt;mT+=dt;
+ for(let i=0;i<SK.length;i++){if(S.sk[i]>0&&S.realm>=SK[i][5]){cd[i]-=dt;if(cd[i]<=0){cd[i]=SK[i][3]*f.cd;
+  say(SK[i][0]);const m=SK[i][6]+SK[i][7]*S.sk[i];if(SK[i][2]==="h"){const h=p.max*m*f.sp;php=Math.min(p.max,php+h);pop("pl","+"+fmt(h),"#5fa86a")}
+  else{const dm=p.atk*m*f.sp;if(SK[i][2]==="v"){const h=dm*.3;php=Math.min(p.max,php+h);pop("pl","+"+fmt(h),"#5fa86a")}hitM(dm,"#e0b25a")}}}}
+ if(pT>=1){pT=0;hitM(p.atk*(.9+Math.random()*.2),"#fff")}
+ if(mT>=1.2){mT=0;const d=Math.max(1,mAtk()-p.def*.5);php-=d;pop("pl","-"+fmt(d),"#ff7a6a");
+  if(php<=0){log("패배… 단계를 1 낮추고 회복");S.stage=Math.max(1,S.stage-1);S.kills=0;php=p.max;spawn()}}
+ if(php>p.max)php=p.max}
+function cost(i){return Math.floor(UPS[i][3]*Math.pow(1.15,S.up[UPS[i][0]]))}
+function eqCost(i){return Math.floor(EQ[i][2]*Math.pow(1.14,S.eq[i]))}
+function skCost(i){return Math.floor(SK[i][4]*Math.pow(1.8,S.sk[i]))}
+function bt(){if(S.realm>=7||S.lv<cap()||S.silver<BC[S.realm]||Date.now()<S.btUntil)return;S.silver-=BC[S.realm];const pc=pillOn(),ch=btChance();let cdm=1;if(pc){S.pills[S.realm]--;cdm=.5}if(Math.random()*100<ch){S.realm++;S.bonus=0;S.capLog=0;php=st().max;log("돌파 성공! "+realmOf()+" 경지에 올랐다!")}else{S.bonus+=BT[S.realm]*.1;S.btUntil=Date.now()+BCD[S.realm]*1000*cdm;log("돌파 실패… "+(pc?"(돌파단 사용) ":"")+"쿨타임 "+Math.round(BCD[S.realm]*cdm)+"초")}panel();save()}
+function enh(i){const t=S.eq[i];if(t>=EMAX)return;const n=t+1,r=eqR(n),c=eqN(n),sv=eqCost(i);if(S.stn[r]<c||S.silver<sv)return;S.stn[r]-=c;S.silver-=sv;if(Math.random()*100<Math.min(100,CH[r]+S.eqb[i])){S.eq[i]++;S.eqb[i]=0;log(EQ[i][0]+" +"+n+" 강화 성공!")}else{S.eqb[i]=+(S.eqb[i]+.1).toFixed(1);log(EQ[i][0]+" +"+n+" 강화 실패 (재료 소모, 성공 확률 +0.1%)")};panel();save()}
+function routeUp(i){const r=S.rt[i];if(r>=7||S.realm<r+1||S.rx[i]<zjN(r)||S.pills[r]<RP[r]||S.silver<BC[r]*3)return;S.pills[r]-=RP[r];S.silver-=BC[r]*3;S.rx[i]=0;S.rt[i]++;log(RT[i]+" 경지 상승! "+REALMS[S.rt[i]]+" "+RNM[i]);panel();save()}
+function craft(k){if(S.mats[k]<PN[k]||S.silver<PS[k])return;S.mats[k]-=PN[k];S.silver-=PS[k];S.pills[k]++;log(REALMS[k+1]+" 돌파단 제작 완료");panel();save()}
+function buy(c,fn){if(S.silver>=c){S.silver-=c;fn();php=Math.min(php,st().max);panel();save()}}
+function panel(){let h="";
+ if(tab===0)UPS.forEach((u,i)=>{h+=`<div class="item"><div><b>${u[1]}</b> Lv.${S.up[u[0]]}<div class="sub">${u[2]} (누적 +${fmtv(i)})</div></div><button data-a="u${i}" ${S.silver<cost(i)?"disabled":""}>${fmt(cost(i))} 은화</button></div>`});
+ if(tab===1)SK.forEach((s,i)=>{const lk=S.realm<s[5],m=s[6]+s[7]*Math.max(1,S.sk[i]),ds=s[2]==="h"?"체력 "+(m*100).toFixed(0)+"% 회복":s[2]==="v"?"공격력 "+(m*100).toFixed(0)+"% 피해 + 흡수":"공격력 "+(m*100).toFixed(0)+"% 피해";h+=`<div class="item"><div><b>${s[0]}</b> ${lk?"🔒":S.sk[i]?"Lv."+S.sk[i]:"(미습득)"}<div class="sub">${lk?REALMS[s[5]]+" 경지 도달 시 해금":ds+" · 쿨타임 "+s[3]+"초 · 자동 발동"}</div></div><button data-a="s${i}" ${lk||S.silver<skCost(i)?"disabled":""}>${lk?"잠김":(S.sk[i]?"강화":"습득")+" "+fmt(skCost(i))}</button></div>`});
+ if(tab===2)h='<div class="sub" style="padding:4px 0">강화석: '+STN.map((m,k)=>m+' '+S.stn[k]).join(' · ')+'</div>';if(tab===2)EQ.forEach((e,i)=>{const t=S.eq[i],mx=t>=EMAX,n=t+1,r=eqR(n),c=eqN(n),ok=!mx&&S.stn[r]>=c&&S.silver>=eqCost(i);h+=`<div class="item"><div><b>${e[0]}</b>: ${e[1][Math.min(4,Math.floor(t/25))]} +${t} (${ESN[i]} +${fmt(t*ESTAT[i])})<div class="sub">${mx?"최대 강화":`+${n} 강화: ${STN[r]} ${S.stn[r]}/${c} · 은화 ${fmt(eqCost(i))} · 성공 ${Math.min(100,CH[r]+S.eqb[i]).toFixed(1)}%${S.eqb[i]>0?" (실패 보너스 +"+S.eqb[i].toFixed(1)+"%)":""}`}<br>강화당 ${ESN[i]} +${ESTAT[i]}</div></div><button data-a="e${i}" ${ok?"":"disabled"}>${mx?"최대":"강화"}</button></div>`});
+ if(tab===3){const p=st();h=`<div class="item"><span>경지</span><b>${realmOf()}</b></div><div class="item"><span>수련 방향</span><b>${RT[S.route]} · ${REALMS[S.rt[S.route]]} ${RNM[S.route]}</b></div><div class="item"><span>경지 배율 (공격·체력·방어)</span><b>×${RM[S.realm]}</b></div><div class="item"><span>공격력</span><b>${fmt(p.atk)}</b></div><div class="item"><span>체력</span><b>${fmt(p.max)}</b></div><div class="item"><span>방어력</span><b>${p.def.toFixed(1)}</b></div><div class="item"><span>치명타 확률</span><b>${critC().toFixed(1)}%</b></div><div class="item"><span>치명타 배율 (기본 ×2 · 강화 +${(S.up.cd*.1).toFixed(1)}% 곱연산)</span><b>×${critM().toFixed(3)}</b></div><div class="item"><span>치명타 시 기본공격 피해</span><b>${fmt(p.atk*critM())}</b></div><div class="item"><span>최고 단계</span><b>${S.stage}</b></div><div class="sub" style="padding-top:8px">10마리 처치 시 단계 상승, 5단계마다 보스 등장. 자동 저장되며 접속 종료 중에도 최대 8시간 보상이 쌓인다.</div>`}
+ if(tab===6){h='<div class="sub" style="padding:4px 0">보유 재료: '+MATS.map((m,i)=>m+' '+S.mats[i]).join(' · ')+'</div>';for(let k=0;k<7;k++){const ok=S.mats[k]>=PN[k]&&S.silver>=PS[k];h+=`<div class="item"><div><b>${REALMS[k+1]} 돌파단</b> 보유 ${S.pills[k]}<div class="sub">${MATS[k]} ${S.mats[k]}/${PN[k]} · 은화 ${fmt(PS[k])}<br>확률 +${PB[k]}% · 실패 쿨타임 -50%<br>주 드랍 ${k*5+1}${k===6?"단계~":"~"+(k*5+5)+"단계"}</div></div><button data-a="c${k}" ${ok?"":"disabled"}>제작</button></div>`}}
+ if(tab===5){h='<div class="item" style="padding-top:0"><div><b>1주천 (10분)</b><div class="sub">1주천당 +'+fmt(zjV())+' 경험치 · 초당 +'+zjRate().toFixed(3)+' (주천 수련 +'+(S.up.zj*.01).toFixed(2)+'%)<br>경험치는 수련 중인 방향에만 쌓이고, 방치 중에도 올라요.</div></div></div>';for(let i=0;i<2;i++){const r=S.rt[i],on=S.route===i,mx=r>=7,low=!mx&&S.realm<r+1,ex=!mx&&S.rx[i]>=zjN(r),ok=!mx&&!low&&ex&&S.pills[r]>=RP[r]&&S.silver>=BC[r]*3,lab=low?REALMS[r+1]+" 경지 필요":(!mx&&!ex)?"경험치 부족":(!mx&&S.pills[r]<RP[r])?"돌파단 부족":(!mx&&S.silver<BC[r]*3)?"은화 부족":"경지 상승";h+=`<div class="card" style="margin:0 0 8px;${on?"border-color:var(--gold)":""}"><div class="row"><b>${RT[i]} · ${REALMS[r]} ${RNM[i]}</b><button data-a="m${i}" ${on?"disabled":""}>${on?"수련 중":"이 방향으로 수련"}</button></div><div class="sub" style="margin:4px 0">${eff(i,r)}</div>${mx?"":`<div class="bar"><i style="width:${Math.min(100,S.rx[i]/zjN(r)*100)}%;background:var(--blu)"></i></div><div class="sub" style="margin:4px 0">경험치 ${fmt(S.rx[i])}/${fmt(zjN(r))} (${(S.rx[i]/zjV()).toFixed(1)}/${PZ[r]} 주천)</div>`}${mx?'<div class="sub">최고 경지에 도달</div>':`<div class="row"><span class="sub">다음 ${REALMS[r+1]} ${RNM[i]}: ${REALMS[r+1]} 돌파단 ${S.pills[r]}/${RP[r]} · 은화 ${fmt(BC[r]*3)}</span><button data-a="a${i}" ${ok?"":"disabled"}>${lab}</button></div>`}</div>`}h+='<div class="sub" style="padding-top:4px">수련 중인 방향의 효과만 적용됩니다. 방향은 언제든 바꿀 수 있고 각 방향의 경지는 따로 쌓입니다. 방향의 경지는 현재 경지까지만 올릴 수 있고, 돌파단은 경지 돌파와 같은 아이템을 씁니다.</div>'}
+ if(tab===4){if(S.realm>=7)h='<div class="item"><b>최고 경지에 도달했습니다</b></div>';else{const left=Math.max(0,Math.ceil((S.btUntil-Date.now())/1000)),ok=S.lv>=cap()&&S.silver>=BC[S.realm]&&left===0,lab=S.lv<cap()?"레벨 부족":left>0?"쿨타임 "+left+"초":S.silver<BC[S.realm]?"은화 부족":"경지 돌파 시도";h=`<div class="item"><div><b>${REALMS[S.realm]} → ${REALMS[S.realm+1]}</b><div class="sub">필요 레벨 Lv.${cap()} (현재 Lv.${S.lv})</div></div></div><div class="item"><span>기본 확률</span><b>${BT[S.realm]}%</b></div><div class="item"><span>경지 배율</span><b>×${RM[S.realm]} → ×${RM[S.realm+1]}</b></div><div class="item"><span>돌파 비용</span><b>${fmt(BC[S.realm])} 은화</b></div><div class="item"><span>실패 시 쿨타임</span><b>${BCD[S.realm]}초</b></div><div class="item"><div><b>${REALMS[S.realm+1]} 돌파단</b> 보유 ${S.pills[S.realm]}<div class="sub">사용 시 확률 +${PB[S.realm]}%, 실패 쿨타임 -50%</div></div><button data-a="p" class="${S.use?"on":""}">${S.use?"사용 중":"사용 안 함"}</button></div><div class="item"><span>실패 누적 보너스</span><b>+${S.bonus.toFixed(1)}%</b></div><div class="item"><span>현재 성공 확률</span><b style="color:var(--gold)">${btChance().toFixed(1)}%</b></div><button data-a="b" style="width:100%;margin-top:8px" ${ok?"":"disabled"}>${lab}</button><div class="sub" style="padding-top:8px">경지 한계 레벨에 도달해야 시도할 수 있고, 실패하면 기본 확률의 10%만큼 다음 성공 확률이 올라갑니다. 성공하면 보너스는 초기화됩니다.</div>`}}
+ $("panel").innerHTML=h}
+function ui(){const p=st();$("realm").textContent=realmOf()+" · Lv."+S.lv+" · "+REALMS[S.rt[S.route]]+" "+RNM[S.route];$("silver").textContent=fmt(S.silver);
+ $("expb").style.width=(S.exp/need(S.lv)*100)+"%";$("exptx").textContent="경험치 "+fmt(S.exp)+" / "+fmt(need(S.lv));
+ $("stat").textContent="공 "+fmt(p.atk)+" 방 "+p.def.toFixed(0);
+ $("stage").textContent="단계 "+S.stage+(S.stage%5===0?" (보스)":"");$("kills").textContent="처치 "+S.kills+"/10";
+ $("php").style.width=Math.max(0,php/p.max*100)+"%";$("phptx").textContent=fmt(Math.max(0,php))+"/"+fmt(p.max);
+ $("mhp").style.width=Math.max(0,mhp/mmax*100)+"%";if(sel>S.max)sel=S.max;if(sel<1)sel=1;$("sel").textContent=sel+"단계"+(sel===S.max?" (최고)":"");$("seldrop").textContent="획득: "+dropInfo(sel);$("go").disabled=sel===S.stage;$("sp").disabled=sel<=1;$("sn").disabled=sel>=S.max;$("hold").textContent="반복 "+(S.hold?"ON":"OFF");$("hold").classList.toggle("on",S.hold)}
+function offline(){const sec=(Date.now()-S.t)/1000;if(!(sec>60))return;const s=Math.min(sec,28800);const bx=S.rx[S.route];addRx(s);if(S.rx[S.route]>bx)log("주천 수련 경험치 +"+fmt(S.rx[S.route]-bx));
+ const rate=Math.floor(5*Math.pow(1.15,S.stage-1)),kills=Math.floor(s/6*.5),sv=rate*kills,ex=Math.floor(6*Math.pow(1.12,S.stage-1))*kills;
+ gain(ex,sv);log("방치 보상 ("+Math.floor(s/60)+"분): 은화 +"+fmt(sv)+", 경험 +"+fmt(ex))}
+$("tabs").innerHTML=["수련","무공","장비","정보","돌파","수련방향","제작"].map((n,i)=>`<button data-t="${i}">${n}</button>`).join("");
+function tabs(){[...$("tabs").children].forEach((b,i)=>b.classList.toggle("on",i===tab))}
+$("tabs").onclick=e=>{const t=e.target.dataset.t;if(t!==undefined){tab=+t;tabs();panel()}};
+$("panel").onclick=e=>{const a=e.target.dataset.a;if(!a)return;const i=+a.slice(1);
+ if(a==="b"){bt();return}if(a==="p"){S.use=!S.use;panel();return}if(a[0]==="c"){craft(i);return}if(a[0]==="m"){S.route=i;panel();save();return}if(a[0]==="a"){routeUp(i);return}if(a[0]==="u")buy(cost(i),()=>S.up[UPS[i][0]]++);
+ if(a[0]==="s"&&S.realm>=SK[i][5])buy(skCost(i),()=>S.sk[i]++);
+ if(a[0]==="e")enh(i)};
+$("spd").onclick=()=>{speed=[1,2,3,5][([1,2,3,5].indexOf(speed)+1)%4];$("spd").textContent="x"+speed};
+$("reset").onclick=()=>{if($("reset").dataset.c){S=fresh();php=st().max;spawn();panel();save();$("reset").textContent="초기화";delete $("reset").dataset.c;log("새로 시작")}else{$("reset").dataset.c=1;$("reset").textContent="한 번 더 누르면 초기화";setTimeout(()=>{$("reset").textContent="초기화";delete $("reset").dataset.c},3000)}};
+$("sp").onclick=()=>{sel--};$("sn").onclick=()=>{sel++};$("go").onclick=()=>{S.stage=sel;S.kills=0;php=st().max;spawn();log(sel+"단계로 이동");save()};$("hold").onclick=()=>{S.hold=!S.hold;save()};
+load();S.max=Math.max(S.max,S.stage);sel=S.stage;offline();php=st().max;spawn();tabs();panel();ui();log("무협 세계에 오신 것을 환영합니다.");
+setInterval(()=>{const n=Date.now(),dt=Math.min(1,(n-last)/1000)*speed;addRx(Math.min(28800,(n-last)/1000));last=n;let r=dt;while(r>0){tick(Math.min(.1,r));r-=.1}ui()},100);
+setInterval(panel,600);setInterval(save,5000);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)save()});
+</script>
+</body>
+</html>
