@@ -172,7 +172,7 @@ button:disabled{opacity:.38}
 </style>
 </head>
 <body>
-<div id="ver">v0.24.2</div>
+<div id="ver">v0.25.0</div>
 <div id="app">
  <div class="card hdr">
   <div class="prof"><div class="ava" aria-hidden="true"><span id="avch">三</span></div><div class="pinfo"><button id="nmb" class="nmb" aria-label="이름 바꾸기"><b id="nmtx">무명</b><span class="sub">✎</span></button><div class="pl1"><span class="lv" id="lvtx">Lv.1</span><h1 id="realm">삼류</h1></div><div class="ttl" id="ttl">삼류 무사</div><div class="cp"><span>전투력<span class="ib" data-tip="cp" role="button" tabindex="0" aria-label="전투력 설명">i</span></span><b id="cptx">0</b></div></div></div>
@@ -401,7 +401,7 @@ tute.onclick=e=>{e.stopPropagation();const a=e.target.dataset.tu;if(a==="next"){
 function showBack(){const b=window.pendingBack;if(!b)return;window.pendingBack=null;const tm=b.min>=60?Math.floor(b.min/60)+"시간 "+(b.min%60)+"분":b.min+"분";const rows=[["은화",fmt(b.sv)],["경험치",fmt(b.ex)]].concat(b.zj>0?[["주천 경험치",fmt(b.zj)]]:[]).concat(b.got.map(g=>[g[0],fmt(g[1])]));delete mpe.dataset.w;mpe.innerHTML='<b>방치 보상</b><div class="wal"><p class="sub" style="text-align:center;margin:4px 0 8px">'+tm+(b.min>=480?' (최대 8시간)':'')+' 동안 몬스터 '+fmt(b.kills)+'마리를 처치했어요</p><div class="g">'+rows.map(r=>'<div><span>'+r[0]+'</span><span>+'+r[1]+'</span></div>').join('')+'</div></div><button data-m="close">받기</button>';mpe.style.display="block"}
 if(!S.tut&&S.lv<=1&&S.stage<=1)showTut(0);else if(!S.tut){S.tut=1}
 
-const PNOTE=[["v0.24.2",["턴제 전투 배치 변경: 전투 화면 → 적의 다음 수 → 행동 선택 → 나·적 상태 순서 (휴대폰에서 행동을 고를 때도 전투 화면이 보임)"]],["v0.24.1",["전투 화면 캐릭터 확대: 플레이어·몬스터·보스 15% (멸세 마신·진·멸세 마신은 10%)"]],["v0.24.0",["비경 입장권: 매일 00시 비경마다 +5장 (최대 15장, 며칠 쉬어도 하루치만). 클리어할 때만 1장 사용, 지면 차감 없음","소탕: 한 번 이상 깬 비경은 입장권으로 전투 없이 보상 (소탕 / 모두 소탕)","은화로 입장권 구매: 비경마다 하루 3회, 살수록 비싸짐","비경 탭에 다음 충전까지 남은 시간 표시"]],["v0.23.0",["보스 11명 그림 적용: 대기·공격·피격·쓰러짐·기 모으기 모션 (큰 공격을 준비할 때 기를 모으는 모습이 보임)","보스 등장 화면: 보스 띠 → 화면 전환 → 얼굴·이름·유형·전투력·내 전투력·능력을 3초 동안 보여 준 뒤 보스전 시작 (화면을 누르면 바로 시작)","상태 효과 그림: 광폭화·방어막·강타 예고·흡혈·반격(보스), 독·기절(나)","진·멸세 마신 전용 전투 배경"]],["v0.22.1",["전투 화면 높이 260px → 320px (보스 그림 적용 대비)"]],["v0.22.0",["재료 드랍 개편: 지금 필요한 등급이 우선 나옴 (약초는 다음 연체·명상 경지에 필요한 등급, 강화석은 가장 낮은 장비의 다음 강화 등급)","예전에는 쉬움 31·46단계를 넘기면 낮은 등급이 더는 나오지 않아 장비 강화와 경지 상승이 멈추던 문제 해결","난이도 보정: 쉬움 확률 ×1.5, 보통 ×2.25와 보스 개수 +2, 어려움 ×3과 일반 개수 +1·보스 개수 +4","방치 보상도 같은 규칙과 보정 적용"]],["v0.21.2",["큰 숫자 단위 표기 (조 단위까지 모든 자릿수, 예: 1만 5921 · 9999만 9999 / 1경 이상은 두 단위만, 예: 8경 7846조 · 긴 은화는 글자 크기 자동 조절): 1만부터 만·억·조·경·해·자·양·구·간·정·재·극·항하사·아승기·나유타·불가사의·무량대수·겁 (전투력·지갑·재화·보상 등)"]],["v0.21.1",["메뉴에 개발자 모드 추가 (비밀번호 필요): 켜면 모든 재화 무제한, 주천 경험치 항상 가득. 끄면 재화가 켜기 전으로 돌아감"]],["v0.21.0",["UI 부품 추가: 프로필 카드 배경, 구역 제목 현판과 금선, 외형 캐릭터 진열 액자, 단계 표시 낙관", "수련 7종 · 무공 11종 · 장비 3종 아이콘 (무공 슬롯과 턴제 행동 버튼에도 표시)", "비경 6곳 전용 전투 배경 (움직이는 배경, 움직임 줄이기 설정에서는 정지 그림)", "외형 탭을 시안처럼 한 줄에 한 캐릭터로 배치", "각 탭 맨 아래 카드(재물 수련·천지개벽·생사경 돌파단·오도 비경)의 테두리가 빠지던 문제 수정"]],["v0.20.2",["프로필 카드를 시안처럼 바꿈: 테마별 장식 테두리와 산수 배경, 경지·레벨·전투력 배치, 아래쪽 경험치 줄"]],["v0.20.1",["화면 배치를 디자인 시안에 맞춤: 탭마다 제목 현판, 항목은 각각 카드로 나뉘고 버튼은 카드 아래 한 줄", "수련·비경 입장·돌파 시도처럼 바로 할 수 있는 주요 버튼, 장착 중인 무공은 강조색으로 표시", "단계 조작줄을 전투 화면 위로 분리, 전투 기록 제목, 턴제 전투·행동 선택 현판, 하단 탭 설명(ⓘ)은 탭 아래 줄로"]],["v0.20.0",["UI 전면 개편: 금선흑칠 · 청옥운문 · 묵산무보 세 가지 디자인 (패널·버튼·게이지·탭 아이콘·팝업·말풍선·승패 화면·재화 아이콘)", "외형 탭에서 화면 테마를 고를 수 있고, 다크·라이트 모드를 버튼 하나로 전환합니다 (메뉴에서도 전환 가능)", "처음에는 기기의 다크·라이트 설정을 따르고, 한 번 바꾸면 그 설정이 저장됩니다"]],["v0.19.4",["주천 수련·재물 수련 최대 레벨 1000", "사냥으로 얻는 은화 10% 감소 (몬스터·보스 처치, 방치 보상 모두)"]],["v0.19.3",["주천 수련: 레벨당 주천 경험치 +0.01% → +0.1%, 최대 100레벨, 비용 10배", "재물 수련: 최대 200레벨", "최대 레벨에 도달한 수련은 ‘최대 레벨’로 표시되고 더 올릴 수 없습니다"]],["v0.19.2",["체력바가 캐릭터·몬스터·보스 그림을 가리지 않도록 머리 위로 옮겼습니다 (그림 크기에 맞춰 자동으로 위치 조정)", "철벽형 보스의 광폭화 턴이 최대 30턴으로 제한됩니다"]],["v0.19.1",["전투 화면을 키웠습니다 (높이 200 → 260px, 캐릭터·몬스터 1.3배)", "강호 탭 수련에 ‘재물 수련’ 추가: 레벨당 은화 획득량 +0.5% (사냥·보스·방치 보상 모두 적용)"]],["v0.19.0",["일반 몬스터 7종(산적·낭인·흑풍채 무사·마교 졸개·들개·혈랑·독사)을 일러스트로 교체", "몬스터도 대기 호흡·공격·피격 모션이 재생되고, 몬스터가 주는 피해는 공격 모션의 타격 순간에 들어갑니다", "몬스터 그림 파일(mob 폴더)을 못 불러오면 이전 도형으로 표시됩니다"]],["v0.18.0",["보스전·비경에서 맞으면 캐릭터 피격 모션(움찔·찡그림)이 재생됩니다. 공격과 피격 모션은 순서대로 이어서 재생됩니다", "보스전·비경이 끝나면 2초 뒤 승리·패배 화면이 뜨고, 서서히 어두워지며 강호로 돌아갑니다", "프로필 사진이 장착한 외형(세가 검객·객잔 루주)의 얼굴로 바뀝니다. 경지 글자는 사진 오른쪽 아래 배지로 표시됩니다"]],["v0.17.2",["기본 공격 모션이 수평 베기·수직 베기 중 무작위로 나가고, 치명타가 터지면 찌르기 모션이 나옵니다", "무공별 고유 모션: 찌르기(일양지·금강권·흡성대법) · 수평 베기(천검기·매화검법·강기장) · 수직 베기(삼재검법·무극검·천지개벽)", "피해 숫자와 피격 번쩍임이 공격 모션의 타격 순간(5번째 프레임)에 맞춰 나옵니다"]],["v0.17.1",["하단에 ‘외형’ 탭 추가: 세가 검객·객잔 루주 중 모습을 고를 수 있고, 움직이는 미리보기에서 대기·수평 베기·수직 베기·찌르기 모션을 볼 수 있습니다"]],["v0.17.0",["플레이어 캐릭터를 일러스트 캐릭터로 교체: 세가 검객(검) · 객잔 루주(부채)", "대기 중에는 호흡 모션, 기본 공격은 수평 베기, 무공은 수직 베기·찌르기 모션이 재생됩니다", "캐릭터 그림 파일(char 폴더)을 못 불러오면 이전 도형 캐릭터로 표시됩니다"]],["v0.16.0",["플레이어·보스·잡몹을 도형으로 그린 캐릭터로 교체 (상투 튼 무사, 삿갓, 관, 뿔 투구, 탈, 수염 등)", "플레이어는 무기 계열(검·도)에 따라 든 무기가 바뀌고, 경지가 오르면 옷 장식·머리띠·망토가 생깁니다", "들개·혈랑은 네발짐승, 독사는 뱀 모양으로 표시됩니다", "보스는 고유 색·머리 장식·무기와 기운이 표시되고, 비경 보스도 각자 모습으로 나옵니다"]],["v0.15.1",["강공형 보스의 선제 강타 피해 증가 (기준 체력의 약 85% → 105%)", "철벽형 보스의 광폭화가 더 일찍 옵니다 (예상 처치 턴의 1.4배 → 1.25배)"]],["v0.15.0",["연체와 명상의 효과가 이제 둘 다 항상 적용됩니다. ‘수련 중’인 방향은 주천 경험치를 쌓을 곳만 정합니다", "연체: 체력·방어 +30%, 공격력 +5% (방향 경지당) — 맷집 담당. 명상: 무공 위력 +25%, 무공 쿨타임 -3%, 치명타 +0.5% — 화력 담당", "보스 성향 추가 — 강공형(산채 두목·혈교 호법·사패 천검·귀왕 사령·혈황 군주): 첫 공격이 ‘선제 강타’라 맷집이 부족하면 버티기 어렵습니다", "철벽형(독곡 장로·마교 장로·흑룡 총관·천마 호위): 체력이 높고 일정 턴이 지나면 광폭화합니다. 화력이 부족하면 시간 안에 못 잡습니다. 멸세 마신·진·멸세 마신은 둘 다 해당", "보스는 두 방향 중 더 높은 경지에 맞춰 강해집니다. 한쪽만 올리면 반대 성향 보스에서 막히니 다른 방향을 올려 돌파하세요", "보스전에서 지면 맷집·화력 중 무엇이 부족했는지 기록에 조언이 표시됩니다", "보스 성향 효과는 일류 경지까지 단계적으로 커집니다 (입문 구간 완화)"]],["v0.14.0",["수련방향 밸런스: 연체 공격력 보너스 +10% → +20% (방향 경지당)", "수련방향 밸런스: 명상 무공 위력 보너스 +30% → +20% (방향 경지당)", "보스·비경 보스 능력치를 수련방향 보너스를 뺀 기본 능력치로 계산하고, 방향 경지에 따라 일정하게 강해지도록 변경 — 연체의 체력·방어가 보스전에서 그대로 효과를 냅니다"]],["v0.13.0",["보스 강화: 턴제 보스의 공격력 +40%, 체력 +25% (첫 보스 산채 두목은 입문용으로 조금 약하게)", "난이도별 보스 배율 추가: 보통 ×1.15, 어려움 ×1.3", "보스가 강한 공격(강타·폭발 등)을 예고한 턴에 막기·회피·흘리기 없이 맞으면 피해 +25% (‘무방비’)", "같은 무공 반복 시 간파 확률 상승 (3번째부터 45%, 이후 +20%씩, 최대 75%)", "비경 보스도 공격력 +40%, 체력 +25%"]],["v0.12.1",["v0.12.0에서 무공을 장착한 기존 저장 데이터로 접속하면 전투력이 0으로 보이고 게임이 멈추던 문제 수정 (저장 데이터는 그대로 보존됩니다)"]],["v0.12.0",["무공마다 턴제 전투(보스전·비경) 전용 고유 효과가 생겼습니다. 무공 탭에서 각 무공의 ‘턴제 특색’을 확인하세요", "일양지 점혈(경직) · 태극운기 반탄 · 천검기 원거리 강화·보호막 관통 · 삼재검법 3식 순환(간파 면역) · 금강권 피해 감소·중심 붕괴 · 매화검법 5연타·출혈 · 흡성대법 흡수·봉인 · 강기장 밀어내기·파갑 · 태허신공 각성(전투당 1회) · 무극검 연계 마무리 · 천지개벽 기세 폭발", "무기 계열 시너지: 검을 들면 검법 위력 +15%, 도·곤을 들면 외공 위력 +15% (자동전투 포함). 턴제에서는 검법 명중 +5%p, 외공 중심 피해 +50%가 추가됩니다", "턴제 화면에 출혈·파갑·봉인·경직·기세·탈진 상태가 표시됩니다", "버전 표기를 정식 출시 전 번호(0.x)로 정리했습니다. 모든 시스템과 에셋이 갖춰지면 1.0이 됩니다"]],["v0.11",["방치 보상 수정: 게임을 꺼 둔 동안 은화·경험치뿐 아니라 돌파단 재료와 강화석도 쌓입니다 (보스 처치분 포함). 돌아오면 받은 보상을 창으로 보여 줍니다", "휴대폰에서 다른 앱으로 넘어갔다 돌아왔을 때 그동안의 은화·경험치가 사라지던 문제 수정", "탭 이름·능력치·전투력 옆 ⓘ를 누르면 설명 말풍선이 뜹니다", "튜토리얼 추가: 처음 시작할 때 자동으로 열리고, 메뉴에서 언제든 다시 볼 수 있습니다"]],["v0.10",["전투 배경 10종을 새로 그린 고화질 원화로 교체 (1200×480, 기와·석판·나무·암벽 질감, 불꽃·풀잎·구름·번개·포탈 효과)", "배경을 index.html 밖의 bg 폴더(보스별 파일 10개)로 분리해 처음 여는 속도가 빨라졌습니다. 지금 보스 배경만 불러오고 다음 보스 배경은 미리 받아 둡니다", "배경 파일을 찾지 못하면 먹 산수 배경으로 자동 대체됩니다"]],["v0.9",["난이도 도입: 쉬움 100단계 → 보통 110단계 → 어려움 110단계. 쉬움 100단계를 깨면 보통 1단계로 올라갑니다", "보스 한 명이 10단계를 지킵니다 (1~10단계 산채 두목, 11~20단계 독곡 장로 …). 배경도 보스에 맞춰 바뀝니다", "보통·어려움의 101~110단계는 새 최종 보스 진·멸세 마신 (2.6배 강타, 체력 40% 이하 광폭화, 흡혈, 모든 거리 공격)", "몬스터 체력·공격력·보상은 난이도를 넘어서도 단계마다 계속 올라가, 보통 1단계는 쉬움 100단계보다 어렵습니다", "큰 수에 조·경 단위 표시"]],["v0.8",["전투 화면에 보스 아레나 배경 10종 추가: 단계마다 해당 보스의 아레나가 깔리고 횃불·풀잎·구름·번개·포탈이 초당 10프레임으로 움직입니다 (11단계부터 다시 1번 배경)","비경은 기존 먹 산수 배경을 유지합니다"]],["v0.7",["장비 강화 확률이 강화 단계마다 조금씩 낮아집니다: +1강 50%에서 단계마다 0.5%씩 낮아져 +100강 0.5%까지 (이전에는 10강 구간 안에서 확률이 같았음). 실패 보너스 +0.1%는 그대로입니다"]],["v0.6",["전투력 추가: 공격력·치명타·체력·방어력·장착 무공·능력치·장비 강화를 합산한 수치입니다", "상단을 프로필 명패로 변경: 이름(눌러서 짓기·바꾸기), 경지 인장, 레벨, 경지, 수련 칭호, 전투력, 경험치", "우상단 은화를 누르면 은화·돌파단·돌파단 재료·강화석·능력치 재화를 한눈에 보는 창이 열립니다", "전체 화면을 무협풍으로 변경: 흑칠과 금박(낮에는 한지와 먹), 명조체, 주사 인장 버튼, 먹 산수 전투장"]],["v0.5",["턴제 전투 행동 선택 맨 아래에 항복 버튼 추가 (두 번 눌러야 항복, 보스전은 패배로 처리되어 처치 수가 초기화되고 비경은 보상 없이 나갑니다)"]],["v0.4",["자동전투 중 체력이 초당 1%씩 회복됩니다 (체질 Lv당 +0.1%). 이전에는 회복이 없어 30단계 근처에서 계속 지고 멈췄습니다", "패배해서 단계가 내려가도 다시 최고 단계에 도전합니다. 반복은 직접 낮은 단계로 이동했을 때만 적용됩니다", "수련 비용 증가율을 15%에서 10%로 낮췄습니다", "보스전 재조정: 초반 보스가 2~3턴에 끝나던 문제를 고쳐, 내 최고 무공 위력과 체력 기준으로 최소 체력·공격력을 정합니다", "비경 재조정: 최고 단계의 60% 난이도에서 시작해 클리어할 때마다 2단계씩 올라갑니다 (이전에는 거의 클리어 불가)", "무기 계열 추가: 검(명중·흘리기 +5%p) / 도(공격력 +10%, 근골 Lv당 +1%, 회피·거리 조절 -5%p)", "기교: 서로 다른 무공을 이어 쓰면 초식 연계 (최대 3단, 단당 +8% + 기교 Lv당 +0.5%). 이동·방어·일반공격 시 끊깁니다", "체질: 독·기절 저항 / 오성: 돌파 확률 +0.1%p/Lv", "메뉴: 저장 내보내기·불러오기, 상태 복사(버그 제보용)", "버그 수정: 턴제 전투 중 초기화하면 전투가 남아 있던 문제"]],["v0.3",["턴제: 같은 무공을 연속으로 쓰면 상대가 간파해 피하거나 막을 확률이 올라갑니다. 2회 이상 쓴 무공 버튼에 경고가 표시됩니다","턴제: 거리 표시 아래에 상대의 다음 수를 한 줄로 예고합니다","턴제: 매 턴 전투가 어떻게 이어졌는지 하단 기록에 서술합니다","6개 탭을 기록 칸 아래, 초기화 위로 이동했습니다","메뉴 버튼과 패치 노트를 추가했습니다"]],["v0.2",["6개 능력치(근골·체질·기해·신법·기교·오성)와 신체 탭(육각형 차트)","보스전·비경 턴제 전투(체력·내공·중심, 4단계 거리, 8가지 행동)와 보스 AI 강화","비경 6곳과 능력치 재화, 입장·패배 전환 모션","무공 6슬롯, 무공 사거리, 강화 확률과 누적 사용 횟수 조건","천검기 강화 비용 조정, 하단 6탭 구성"]],["v0.1",["자동전투·경험치·레벨·은화, 경지 8단계와 돌파(확률·비용·쿨타임·돌파단)","수련 강화, 장비 +100 강화·강화석, 무공 11종, 돌파단 제작","수련방향(연체·명상)과 주천 경험치, 방치 보상, 단계 이동","50마리당 보스 등장, 보스 10종과 특수능력"]]];
+const PNOTE=[["v0.25.0",["가로 화면(벨트스크롤) 추가: 휴대폰을 가로로 두거나 넓은 화면이면 자동 적용, 왼쪽 위 \"세로 보기\" / 오른쪽 아래 \"가로 화면\" 버튼으로 전환","잡몹이 3~5마리 무리로 등장: 몹마다 체력·처치 보상이 따로, 앞의 3마리까지 동시에 공격","피해 무공은 붙어 있는 몹 모두에게 같은 피해","무리가 나타나면 플레이어와 몹이 걸어서 다가옴 (걷기 모션 추가)","탭을 누르면 오른쪽 패널로 열림, 보스 턴제 중엔 행동 선택판이 자동으로 열림"]],["v0.24.2",["턴제 전투 배치 변경: 전투 화면 → 적의 다음 수 → 행동 선택 → 나·적 상태 순서 (휴대폰에서 행동을 고를 때도 전투 화면이 보임)"]],["v0.24.1",["전투 화면 캐릭터 확대: 플레이어·몬스터·보스 15% (멸세 마신·진·멸세 마신은 10%)"]],["v0.24.0",["비경 입장권: 매일 00시 비경마다 +5장 (최대 15장, 며칠 쉬어도 하루치만). 클리어할 때만 1장 사용, 지면 차감 없음","소탕: 한 번 이상 깬 비경은 입장권으로 전투 없이 보상 (소탕 / 모두 소탕)","은화로 입장권 구매: 비경마다 하루 3회, 살수록 비싸짐","비경 탭에 다음 충전까지 남은 시간 표시"]],["v0.23.0",["보스 11명 그림 적용: 대기·공격·피격·쓰러짐·기 모으기 모션 (큰 공격을 준비할 때 기를 모으는 모습이 보임)","보스 등장 화면: 보스 띠 → 화면 전환 → 얼굴·이름·유형·전투력·내 전투력·능력을 3초 동안 보여 준 뒤 보스전 시작 (화면을 누르면 바로 시작)","상태 효과 그림: 광폭화·방어막·강타 예고·흡혈·반격(보스), 독·기절(나)","진·멸세 마신 전용 전투 배경"]],["v0.22.1",["전투 화면 높이 260px → 320px (보스 그림 적용 대비)"]],["v0.22.0",["재료 드랍 개편: 지금 필요한 등급이 우선 나옴 (약초는 다음 연체·명상 경지에 필요한 등급, 강화석은 가장 낮은 장비의 다음 강화 등급)","예전에는 쉬움 31·46단계를 넘기면 낮은 등급이 더는 나오지 않아 장비 강화와 경지 상승이 멈추던 문제 해결","난이도 보정: 쉬움 확률 ×1.5, 보통 ×2.25와 보스 개수 +2, 어려움 ×3과 일반 개수 +1·보스 개수 +4","방치 보상도 같은 규칙과 보정 적용"]],["v0.21.2",["큰 숫자 단위 표기 (조 단위까지 모든 자릿수, 예: 1만 5921 · 9999만 9999 / 1경 이상은 두 단위만, 예: 8경 7846조 · 긴 은화는 글자 크기 자동 조절): 1만부터 만·억·조·경·해·자·양·구·간·정·재·극·항하사·아승기·나유타·불가사의·무량대수·겁 (전투력·지갑·재화·보상 등)"]],["v0.21.1",["메뉴에 개발자 모드 추가 (비밀번호 필요): 켜면 모든 재화 무제한, 주천 경험치 항상 가득. 끄면 재화가 켜기 전으로 돌아감"]],["v0.21.0",["UI 부품 추가: 프로필 카드 배경, 구역 제목 현판과 금선, 외형 캐릭터 진열 액자, 단계 표시 낙관", "수련 7종 · 무공 11종 · 장비 3종 아이콘 (무공 슬롯과 턴제 행동 버튼에도 표시)", "비경 6곳 전용 전투 배경 (움직이는 배경, 움직임 줄이기 설정에서는 정지 그림)", "외형 탭을 시안처럼 한 줄에 한 캐릭터로 배치", "각 탭 맨 아래 카드(재물 수련·천지개벽·생사경 돌파단·오도 비경)의 테두리가 빠지던 문제 수정"]],["v0.20.2",["프로필 카드를 시안처럼 바꿈: 테마별 장식 테두리와 산수 배경, 경지·레벨·전투력 배치, 아래쪽 경험치 줄"]],["v0.20.1",["화면 배치를 디자인 시안에 맞춤: 탭마다 제목 현판, 항목은 각각 카드로 나뉘고 버튼은 카드 아래 한 줄", "수련·비경 입장·돌파 시도처럼 바로 할 수 있는 주요 버튼, 장착 중인 무공은 강조색으로 표시", "단계 조작줄을 전투 화면 위로 분리, 전투 기록 제목, 턴제 전투·행동 선택 현판, 하단 탭 설명(ⓘ)은 탭 아래 줄로"]],["v0.20.0",["UI 전면 개편: 금선흑칠 · 청옥운문 · 묵산무보 세 가지 디자인 (패널·버튼·게이지·탭 아이콘·팝업·말풍선·승패 화면·재화 아이콘)", "외형 탭에서 화면 테마를 고를 수 있고, 다크·라이트 모드를 버튼 하나로 전환합니다 (메뉴에서도 전환 가능)", "처음에는 기기의 다크·라이트 설정을 따르고, 한 번 바꾸면 그 설정이 저장됩니다"]],["v0.19.4",["주천 수련·재물 수련 최대 레벨 1000", "사냥으로 얻는 은화 10% 감소 (몬스터·보스 처치, 방치 보상 모두)"]],["v0.19.3",["주천 수련: 레벨당 주천 경험치 +0.01% → +0.1%, 최대 100레벨, 비용 10배", "재물 수련: 최대 200레벨", "최대 레벨에 도달한 수련은 ‘최대 레벨’로 표시되고 더 올릴 수 없습니다"]],["v0.19.2",["체력바가 캐릭터·몬스터·보스 그림을 가리지 않도록 머리 위로 옮겼습니다 (그림 크기에 맞춰 자동으로 위치 조정)", "철벽형 보스의 광폭화 턴이 최대 30턴으로 제한됩니다"]],["v0.19.1",["전투 화면을 키웠습니다 (높이 200 → 260px, 캐릭터·몬스터 1.3배)", "강호 탭 수련에 ‘재물 수련’ 추가: 레벨당 은화 획득량 +0.5% (사냥·보스·방치 보상 모두 적용)"]],["v0.19.0",["일반 몬스터 7종(산적·낭인·흑풍채 무사·마교 졸개·들개·혈랑·독사)을 일러스트로 교체", "몬스터도 대기 호흡·공격·피격 모션이 재생되고, 몬스터가 주는 피해는 공격 모션의 타격 순간에 들어갑니다", "몬스터 그림 파일(mob 폴더)을 못 불러오면 이전 도형으로 표시됩니다"]],["v0.18.0",["보스전·비경에서 맞으면 캐릭터 피격 모션(움찔·찡그림)이 재생됩니다. 공격과 피격 모션은 순서대로 이어서 재생됩니다", "보스전·비경이 끝나면 2초 뒤 승리·패배 화면이 뜨고, 서서히 어두워지며 강호로 돌아갑니다", "프로필 사진이 장착한 외형(세가 검객·객잔 루주)의 얼굴로 바뀝니다. 경지 글자는 사진 오른쪽 아래 배지로 표시됩니다"]],["v0.17.2",["기본 공격 모션이 수평 베기·수직 베기 중 무작위로 나가고, 치명타가 터지면 찌르기 모션이 나옵니다", "무공별 고유 모션: 찌르기(일양지·금강권·흡성대법) · 수평 베기(천검기·매화검법·강기장) · 수직 베기(삼재검법·무극검·천지개벽)", "피해 숫자와 피격 번쩍임이 공격 모션의 타격 순간(5번째 프레임)에 맞춰 나옵니다"]],["v0.17.1",["하단에 ‘외형’ 탭 추가: 세가 검객·객잔 루주 중 모습을 고를 수 있고, 움직이는 미리보기에서 대기·수평 베기·수직 베기·찌르기 모션을 볼 수 있습니다"]],["v0.17.0",["플레이어 캐릭터를 일러스트 캐릭터로 교체: 세가 검객(검) · 객잔 루주(부채)", "대기 중에는 호흡 모션, 기본 공격은 수평 베기, 무공은 수직 베기·찌르기 모션이 재생됩니다", "캐릭터 그림 파일(char 폴더)을 못 불러오면 이전 도형 캐릭터로 표시됩니다"]],["v0.16.0",["플레이어·보스·잡몹을 도형으로 그린 캐릭터로 교체 (상투 튼 무사, 삿갓, 관, 뿔 투구, 탈, 수염 등)", "플레이어는 무기 계열(검·도)에 따라 든 무기가 바뀌고, 경지가 오르면 옷 장식·머리띠·망토가 생깁니다", "들개·혈랑은 네발짐승, 독사는 뱀 모양으로 표시됩니다", "보스는 고유 색·머리 장식·무기와 기운이 표시되고, 비경 보스도 각자 모습으로 나옵니다"]],["v0.15.1",["강공형 보스의 선제 강타 피해 증가 (기준 체력의 약 85% → 105%)", "철벽형 보스의 광폭화가 더 일찍 옵니다 (예상 처치 턴의 1.4배 → 1.25배)"]],["v0.15.0",["연체와 명상의 효과가 이제 둘 다 항상 적용됩니다. ‘수련 중’인 방향은 주천 경험치를 쌓을 곳만 정합니다", "연체: 체력·방어 +30%, 공격력 +5% (방향 경지당) — 맷집 담당. 명상: 무공 위력 +25%, 무공 쿨타임 -3%, 치명타 +0.5% — 화력 담당", "보스 성향 추가 — 강공형(산채 두목·혈교 호법·사패 천검·귀왕 사령·혈황 군주): 첫 공격이 ‘선제 강타’라 맷집이 부족하면 버티기 어렵습니다", "철벽형(독곡 장로·마교 장로·흑룡 총관·천마 호위): 체력이 높고 일정 턴이 지나면 광폭화합니다. 화력이 부족하면 시간 안에 못 잡습니다. 멸세 마신·진·멸세 마신은 둘 다 해당", "보스는 두 방향 중 더 높은 경지에 맞춰 강해집니다. 한쪽만 올리면 반대 성향 보스에서 막히니 다른 방향을 올려 돌파하세요", "보스전에서 지면 맷집·화력 중 무엇이 부족했는지 기록에 조언이 표시됩니다", "보스 성향 효과는 일류 경지까지 단계적으로 커집니다 (입문 구간 완화)"]],["v0.14.0",["수련방향 밸런스: 연체 공격력 보너스 +10% → +20% (방향 경지당)", "수련방향 밸런스: 명상 무공 위력 보너스 +30% → +20% (방향 경지당)", "보스·비경 보스 능력치를 수련방향 보너스를 뺀 기본 능력치로 계산하고, 방향 경지에 따라 일정하게 강해지도록 변경 — 연체의 체력·방어가 보스전에서 그대로 효과를 냅니다"]],["v0.13.0",["보스 강화: 턴제 보스의 공격력 +40%, 체력 +25% (첫 보스 산채 두목은 입문용으로 조금 약하게)", "난이도별 보스 배율 추가: 보통 ×1.15, 어려움 ×1.3", "보스가 강한 공격(강타·폭발 등)을 예고한 턴에 막기·회피·흘리기 없이 맞으면 피해 +25% (‘무방비’)", "같은 무공 반복 시 간파 확률 상승 (3번째부터 45%, 이후 +20%씩, 최대 75%)", "비경 보스도 공격력 +40%, 체력 +25%"]],["v0.12.1",["v0.12.0에서 무공을 장착한 기존 저장 데이터로 접속하면 전투력이 0으로 보이고 게임이 멈추던 문제 수정 (저장 데이터는 그대로 보존됩니다)"]],["v0.12.0",["무공마다 턴제 전투(보스전·비경) 전용 고유 효과가 생겼습니다. 무공 탭에서 각 무공의 ‘턴제 특색’을 확인하세요", "일양지 점혈(경직) · 태극운기 반탄 · 천검기 원거리 강화·보호막 관통 · 삼재검법 3식 순환(간파 면역) · 금강권 피해 감소·중심 붕괴 · 매화검법 5연타·출혈 · 흡성대법 흡수·봉인 · 강기장 밀어내기·파갑 · 태허신공 각성(전투당 1회) · 무극검 연계 마무리 · 천지개벽 기세 폭발", "무기 계열 시너지: 검을 들면 검법 위력 +15%, 도·곤을 들면 외공 위력 +15% (자동전투 포함). 턴제에서는 검법 명중 +5%p, 외공 중심 피해 +50%가 추가됩니다", "턴제 화면에 출혈·파갑·봉인·경직·기세·탈진 상태가 표시됩니다", "버전 표기를 정식 출시 전 번호(0.x)로 정리했습니다. 모든 시스템과 에셋이 갖춰지면 1.0이 됩니다"]],["v0.11",["방치 보상 수정: 게임을 꺼 둔 동안 은화·경험치뿐 아니라 돌파단 재료와 강화석도 쌓입니다 (보스 처치분 포함). 돌아오면 받은 보상을 창으로 보여 줍니다", "휴대폰에서 다른 앱으로 넘어갔다 돌아왔을 때 그동안의 은화·경험치가 사라지던 문제 수정", "탭 이름·능력치·전투력 옆 ⓘ를 누르면 설명 말풍선이 뜹니다", "튜토리얼 추가: 처음 시작할 때 자동으로 열리고, 메뉴에서 언제든 다시 볼 수 있습니다"]],["v0.10",["전투 배경 10종을 새로 그린 고화질 원화로 교체 (1200×480, 기와·석판·나무·암벽 질감, 불꽃·풀잎·구름·번개·포탈 효과)", "배경을 index.html 밖의 bg 폴더(보스별 파일 10개)로 분리해 처음 여는 속도가 빨라졌습니다. 지금 보스 배경만 불러오고 다음 보스 배경은 미리 받아 둡니다", "배경 파일을 찾지 못하면 먹 산수 배경으로 자동 대체됩니다"]],["v0.9",["난이도 도입: 쉬움 100단계 → 보통 110단계 → 어려움 110단계. 쉬움 100단계를 깨면 보통 1단계로 올라갑니다", "보스 한 명이 10단계를 지킵니다 (1~10단계 산채 두목, 11~20단계 독곡 장로 …). 배경도 보스에 맞춰 바뀝니다", "보통·어려움의 101~110단계는 새 최종 보스 진·멸세 마신 (2.6배 강타, 체력 40% 이하 광폭화, 흡혈, 모든 거리 공격)", "몬스터 체력·공격력·보상은 난이도를 넘어서도 단계마다 계속 올라가, 보통 1단계는 쉬움 100단계보다 어렵습니다", "큰 수에 조·경 단위 표시"]],["v0.8",["전투 화면에 보스 아레나 배경 10종 추가: 단계마다 해당 보스의 아레나가 깔리고 횃불·풀잎·구름·번개·포탈이 초당 10프레임으로 움직입니다 (11단계부터 다시 1번 배경)","비경은 기존 먹 산수 배경을 유지합니다"]],["v0.7",["장비 강화 확률이 강화 단계마다 조금씩 낮아집니다: +1강 50%에서 단계마다 0.5%씩 낮아져 +100강 0.5%까지 (이전에는 10강 구간 안에서 확률이 같았음). 실패 보너스 +0.1%는 그대로입니다"]],["v0.6",["전투력 추가: 공격력·치명타·체력·방어력·장착 무공·능력치·장비 강화를 합산한 수치입니다", "상단을 프로필 명패로 변경: 이름(눌러서 짓기·바꾸기), 경지 인장, 레벨, 경지, 수련 칭호, 전투력, 경험치", "우상단 은화를 누르면 은화·돌파단·돌파단 재료·강화석·능력치 재화를 한눈에 보는 창이 열립니다", "전체 화면을 무협풍으로 변경: 흑칠과 금박(낮에는 한지와 먹), 명조체, 주사 인장 버튼, 먹 산수 전투장"]],["v0.5",["턴제 전투 행동 선택 맨 아래에 항복 버튼 추가 (두 번 눌러야 항복, 보스전은 패배로 처리되어 처치 수가 초기화되고 비경은 보상 없이 나갑니다)"]],["v0.4",["자동전투 중 체력이 초당 1%씩 회복됩니다 (체질 Lv당 +0.1%). 이전에는 회복이 없어 30단계 근처에서 계속 지고 멈췄습니다", "패배해서 단계가 내려가도 다시 최고 단계에 도전합니다. 반복은 직접 낮은 단계로 이동했을 때만 적용됩니다", "수련 비용 증가율을 15%에서 10%로 낮췄습니다", "보스전 재조정: 초반 보스가 2~3턴에 끝나던 문제를 고쳐, 내 최고 무공 위력과 체력 기준으로 최소 체력·공격력을 정합니다", "비경 재조정: 최고 단계의 60% 난이도에서 시작해 클리어할 때마다 2단계씩 올라갑니다 (이전에는 거의 클리어 불가)", "무기 계열 추가: 검(명중·흘리기 +5%p) / 도(공격력 +10%, 근골 Lv당 +1%, 회피·거리 조절 -5%p)", "기교: 서로 다른 무공을 이어 쓰면 초식 연계 (최대 3단, 단당 +8% + 기교 Lv당 +0.5%). 이동·방어·일반공격 시 끊깁니다", "체질: 독·기절 저항 / 오성: 돌파 확률 +0.1%p/Lv", "메뉴: 저장 내보내기·불러오기, 상태 복사(버그 제보용)", "버그 수정: 턴제 전투 중 초기화하면 전투가 남아 있던 문제"]],["v0.3",["턴제: 같은 무공을 연속으로 쓰면 상대가 간파해 피하거나 막을 확률이 올라갑니다. 2회 이상 쓴 무공 버튼에 경고가 표시됩니다","턴제: 거리 표시 아래에 상대의 다음 수를 한 줄로 예고합니다","턴제: 매 턴 전투가 어떻게 이어졌는지 하단 기록에 서술합니다","6개 탭을 기록 칸 아래, 초기화 위로 이동했습니다","메뉴 버튼과 패치 노트를 추가했습니다"]],["v0.2",["6개 능력치(근골·체질·기해·신법·기교·오성)와 신체 탭(육각형 차트)","보스전·비경 턴제 전투(체력·내공·중심, 4단계 거리, 8가지 행동)와 보스 AI 강화","비경 6곳과 능력치 재화, 입장·패배 전환 모션","무공 6슬롯, 무공 사거리, 강화 확률과 누적 사용 횟수 조건","천검기 강화 비용 조정, 하단 6탭 구성"]],["v0.1",["자동전투·경험치·레벨·은화, 경지 8단계와 돌파(확률·비용·쿨타임·돌파단)","수련 강화, 장비 +100 강화·강화석, 무공 11종, 돌파단 제작","수련방향(연체·명상)과 주천 경험치, 방치 보상, 단계 이동","50마리당 보스 등장, 보스 10종과 특수능력"]]];
 const mpe=document.createElement("div");mpe.id="mpop";document.body.appendChild(mpe);
 function mpMenu(){delete mpe.dataset.c;delete mpe.dataset.w;mpe.innerHTML='<b>메뉴</b><button data-m="uim" class="uitg">'+(typeof uiMode==="function"&&uiMode()==="dark"?"☾ 다크 모드 → 라이트로":"☀ 라이트 모드 → 다크로")+'</button><button data-m="tut">튜토리얼</button><button data-m="notes">패치 노트</button><button data-m="exp">저장 내보내기</button><button data-m="imp">저장 불러오기</button><button data-m="stat">상태 복사 (버그 제보용)</button><button data-m="dev"'+(S.dev?' class="on"':'')+'>개발자 모드'+(S.dev?' (켜짐)':'')+'</button><button data-m="close">닫기</button>'}
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))),dec=t=>JSON.parse(decodeURIComponent(escape(atob(t.replace(/\s/g,"")))));
@@ -979,5 +979,274 @@ html[data-ui-style="ink_album"][data-ui-theme="light"] #bint{--bi-tx:#30291F;--b
 #tnote:has(.sub){display:block}
 html[data-ui-style] #tnote>.sub{border:14px solid transparent;border-image:var(--card-frame) 28 fill/14px stretch;margin:0!important;padding:0 1px;font-size:13px}
 </style>
+
+<style id="landcss">
+/* ── 가로 화면 (벨트스크롤) 셸: 본 게임 로직·UI 요소를 그대로 쓰고 배치와 전투 표현만 바꿈. 세로 화면에서는 원래 배치 ── */
+#land{display:none}
+body.land{overflow:hidden;height:100vh;margin:0}
+body.land #app{display:none!important}
+body.land #land{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:#0b0807}
+#lst{position:relative;width:960px;height:540px;flex:none;transform-origin:50% 50%;overflow:hidden;background:#1a1410;color:var(--ui-text,#f6e9cf)}
+#lst .bgl{position:absolute;left:0;right:0;top:0;height:540px;background-repeat:repeat-x;background-size:1350px 540px;pointer-events:none}
+#lfloor{-webkit-mask-image:linear-gradient(transparent 0,transparent 318px,#000 352px);mask-image:linear-gradient(transparent 0,transparent 318px,#000 352px)}
+#lfar.none,#lfloor.none{background:linear-gradient(#2a2030,#151012)!important}
+#lfog{position:absolute;left:0;right:0;top:300px;height:70px;background:linear-gradient(transparent,rgba(20,14,10,.28),transparent);pointer-events:none}
+#lcv{position:absolute;inset:0;width:960px;height:540px}
+.lh{position:absolute;pointer-events:none}
+#lpi,#lstg,#llog{color:#f6e9cf}#lpi .n small,#lpi .c b{color:#e0b25a!important}
+body.land #lst .stgctl #sel,body.land #lst .stgctl #seldrop{color:#f6e9cf}
+body.tmon #lstg{display:none}
+/* 왼쪽 위 프로필 */
+#lprof{left:12px;top:10px;display:flex;gap:9px;align-items:center;pointer-events:auto;cursor:default}
+#lface{width:64px;height:64px;border-radius:50%;border:2px solid var(--ui-gold,#d2ab66);background:#2a1f18 center/cover;box-shadow:0 0 0 3px rgba(0,0,0,.5);position:relative;flex:none}
+#lface b{position:absolute;right:-6px;bottom:-4px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:800 13px "Noto Serif KR",serif;background:linear-gradient(#d24a37,#9c2216);color:#fff4df;border:1px solid var(--ui-gold,#d2ab66)}
+#lpi{width:236px;text-shadow:0 1px 2px #000,0 0 2px #000}
+#lpi .n{font:800 16px var(--ui-title-font,"Noto Serif KR",serif);display:flex;gap:7px;align-items:baseline;white-space:nowrap;overflow:hidden}
+#lpi .n small{font:700 12px "Noto Sans KR";color:var(--ui-gold,#d2ab66)}
+#lpi .c{font:700 12px "Noto Sans KR";color:#e8d9b8;display:flex;flex-wrap:wrap;column-gap:8px;justify-content:space-between;margin-top:1px;white-space:nowrap}
+#lpi .c b{font:800 14px var(--ui-title-font,"Noto Serif KR",serif);color:var(--ui-gold,#d2ab66)}
+.lbar{height:9px;margin-top:3px;background:#201e1b;border:1px solid rgba(210,171,102,.55);border-radius:3px;overflow:hidden}.lbar i{display:block;height:100%;width:0;transition:width .15s}
+#lhp i{background:linear-gradient(#8fc9aa,#4f8f6e)}#lxp i{background:var(--ui-gold,#d2ab66)}#lxp{height:5px}
+#lpurse{right:12px;top:10px;pointer-events:auto;text-align:right;background:rgba(11,8,7,.6);border:1px solid rgba(210,171,102,.5);border-radius:4px;padding:3px 10px;color:inherit;cursor:pointer;font:800 18px var(--ui-title-font,"Noto Serif KR",serif);min-width:120px}
+#lpurse small{display:block;font:700 11px "Noto Sans KR";color:#c3ad92}
+/* 가운데 위: 단계 */
+#lstg{left:344px;top:8px;width:392px;text-align:left;pointer-events:auto}
+#lstg #lstn{font:800 18px var(--ui-title-font,"Noto Serif KR",serif);text-shadow:0 2px 4px #000;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+#lstg #lstn small{font:700 12px "Noto Sans KR";color:#e8d9b8}
+#lkb{height:9px;margin-top:4px;background:#201e1b;border:1px solid rgba(210,171,102,.55);border-radius:3px;overflow:hidden}#lkb i{display:block;height:100%;background:var(--ui-gold,#d2ab66);width:0;transition:width .2s}
+#lkb.boss i{background:var(--ui-boss,#ce6654)}
+body.land #lst .stgctl{position:absolute;left:340px;top:42px;width:400px;margin:0!important;justify-content:flex-start;gap:3px!important;flex-wrap:wrap}
+body.land #lst .stgctl button{min-height:34px;font-size:12px;padding:0 6px!important}
+body.land #lst .stgctl #menu{margin-left:0!important}
+body.land #lst .stgctl #sel{font-size:13.5px;min-width:0;text-shadow:0 1px 2px #000}
+body.land #lst .stgctl #seldrop{flex-basis:100%;text-align:left;font-size:11px;text-shadow:0 1px 2px #000,0 0 2px #000;opacity:.92}
+body.land #lst #spd{position:absolute;right:12px;top:62px;min-height:34px;min-width:52px}
+#lview{right:70px;top:62px;pointer-events:auto;min-height:34px}
+body.land #lst #bnr{position:absolute;left:3%;right:3%;top:190px;z-index:6}
+body.land #lst #tnote{position:absolute;left:12px;top:92px;width:330px;margin:0;z-index:3}
+body.land #lst #tnote .sub{font-size:12.5px!important}
+body.sideon #lst #tnote{width:420px}
+/* 아래 왼쪽: 탭 */
+body.land #lst #bnav{position:absolute;left:10px;bottom:10px;margin:0!important;display:flex!important;gap:3px;width:auto!important;background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important;z-index:4}
+body.land #lst #bnav button{width:60px!important;min-width:0!important;height:62px;flex:none!important;font-size:11px!important;padding:2px 0!important;white-space:normal;line-height:1.15;position:relative}
+body.land #lst #bnav .ib{top:-4px!important;right:-2px!important}
+/* 로그 한 줄 */
+#llog{left:12px;bottom:80px;width:430px;font-size:12px;line-height:1.5;color:#e8d9b8;text-shadow:0 1px 2px #000,0 0 2px #000;max-height:38px;overflow:hidden}
+#llog div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 아래 오른쪽: 장착 무공 재사용 대기 */
+#lsk{right:12px;bottom:12px;display:flex;gap:5px}
+#lsk div{position:relative;width:48px;height:48px;border-radius:50%;border:2px solid var(--ui-gold,#d2ab66);background:#140f0c center/30px no-repeat;box-shadow:0 2px 5px rgba(0,0,0,.6)}
+#lsk div i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(0,0,0,.7) var(--p,0%),transparent 0)}
+#lsk div.e{opacity:.35}
+body.sideon #lsk,body.sideon #llog{display:none}
+/* 오른쪽 패널 */
+#lside{position:absolute;top:0;right:0;bottom:0;width:452px;transform:translateX(105%);transition:transform .26s cubic-bezier(.2,.8,.2,1);z-index:5;display:flex;flex-direction:column;background:color-mix(in srgb,var(--ui-bg,#15100e) 94%,transparent);border-left:1px solid rgba(210,171,102,.45);box-shadow:-12px 0 24px rgba(0,0,0,.45)}
+body.sideon #lside{transform:none}
+#lshd{flex:none;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 14px;border-bottom:1px solid rgba(210,171,102,.35);font:800 15px var(--ui-title-font,"Noto Serif KR",serif);color:var(--ui-text,#f6e9cf)}
+#lsx{width:34px;height:34px;min-height:0!important;padding:0!important;font-size:16px!important;flex:none}
+#lsb{flex:1;overflow-y:auto;padding:8px 10px 14px;overscroll-behavior:contain}
+#lsb #panel{margin:0!important;border:0!important;border-image:none!important;background:none!important;box-shadow:none!important;padding:0!important}
+#lsb #tbc{margin-top:8px}
+#lsb::-webkit-scrollbar{width:6px}#lsb::-webkit-scrollbar-thumb{background:rgba(210,171,102,.4);border-radius:3px}
+body.sideon #lpurse,body.sideon #lst #spd{right:464px}body.sideon #lview{display:none}
+body.sideon #lstg{left:12px;top:100px;width:310px}
+body.sideon #lst #bnr{right:470px}
+body.land #lst .stgctl #sel{display:inline-block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:128px;vertical-align:middle}
+body.sideon #lst .stgctl{display:none!important}
+/* 세로 화면에서 가로 보기 버튼 */
+#toland{position:fixed;right:10px;bottom:10px;z-index:40;display:none;min-height:38px;padding:0 12px}
+body.canland:not(.land) #toland{display:block}
+</style>
+<div id="land" aria-label="가로 화면"><div id="lst">
+ <div id="lfar" class="bgl"></div><div id="lfloor" class="bgl"></div><div id="lfog"></div>
+ <canvas id="lcv" width="960" height="540" aria-label="전투 화면"></canvas>
+ <div id="lprof" class="lh"><div id="lface"><b id="lrc">三</b></div><div id="lpi"><div class="n"><span id="lnm">무명</span><small id="llv">Lv.1</small><small id="lrl">삼류</small></div><div id="lhp" class="lbar"><i></i></div><div id="lxp" class="lbar"><i></i></div><div class="c"><span id="lhpt">0/0</span><span>전투력 <b id="lcp">0</b></span></div></div></div>
+ <div id="lstg" class="lh"><div id="lstn"><span id="lsn">쉬움 1단계</span><small id="lkt">0/50</small></div><div id="lkb"><i></i></div></div>
+ <button id="lpurse" class="lh" aria-label="보유 재화 보기"><span id="lsv">0</span><small>은화 · 전체 재화 ▾</small></button>
+ <button id="lview" class="lh" aria-label="세로 화면으로 보기">세로 보기</button>
+ <div id="llog" class="lh" aria-live="off"></div>
+ <div id="lsk" class="lh" aria-label="장착 무공"></div>
+ <div id="lside" role="region" aria-label="탭 내용"><div id="lshd"><span id="lsht">강호</span><button id="lsx" aria-label="패널 닫기">✕</button></div><div id="lsb"></div></div>
+</div></div>
+<button id="toland" aria-label="가로 화면으로 보기">가로 화면</button>
+<script id="packjs">
+/* ── 잡몹 무리 (실제 계산) ──
+   한 무리 3~5마리(보스 앞에서 끊김). 몹마다 체력이 따로 있고, 처치할 때마다 처치 수·보상·드랍이 따로 계산됨.
+   d = 플레이어 앞 '붙는 자리'까지 남은 거리(px). 앞의 3마리만 붙고(대상 포함), 나머지는 뒤에 줄 서서 대기.
+   대상이 아직 다가오는 중이면 플레이어도 마주 걸어가고, 붙기 전엔 서로 공격하지 않음.
+   기본 공격은 대상 1마리, 피해 무공은 붙어 있는 몹 모두에게 같은 피해. 붙은 몹은 각자 1.5초마다 공격. */
+var PK={list:[],tgt:null,cont:false,walk:false,px:0,id:0,ev:[],en:0};
+const PKV=90,PKP=120,PKSLOT=3,PKQ=130,PKINT=1.5;
+function pkEv(e){e.n=++PK.en;PK.ev.push(e);if(PK.ev.length>80)PK.ev.shift()}
+function pkAlive(){return PK.list.filter(m=>!m.dead)}
+function pkNear(){const a=pkAlive().sort((x,y)=>x.ord-y.ord),t=PK.tgt&&!PK.tgt.dead?PK.tgt:null;return(t?[t,...a.filter(m=>m!==t)]:a).slice(0,PKSLOT)}
+function pkWave(){const n=Math.max(1,Math.min(3+Math.floor(Math.random()*3),49-S.kills)),hp=Math.floor(30*Math.pow(1.2,S.stage-1));PK.list=[];
+ for(let j=0;j<n;j++){const mi=(S.stage+S.kills+j)%MON.length;PK.list.push({id:++PK.id,mi,k:MOBK[mi],name:MON[mi],hp,max:hp,d:300+j*95+Math.random()*40,t:Math.random()*.7,dead:false,ord:j})}}
+function pkPick(){const a=pkAlive();const t=a.filter(m=>m.d<=0).sort((x,y)=>x.ord-y.ord)[0]||a.sort((x,y)=>x.d-y.d)[0];PK.tgt=t||null;if(!t)return;mmax=t.max;mhp=t.hp;$("mname").textContent=t.name}
+function pkKill(m){m.dead=true;m.hp=0;pkEv({t:"die",id:m.id});const e=eRew(),s=sRew();log(m.name+" 처치 +"+fmt(s)+" 은화, +"+fmt(e)+" 경험");gain(e,s);drop();S.kills++}
+{const _sp=spawn;spawn=function(){const c=PK.cont;PK.cont=false;const r=_sp.apply(this,arguments);
+ if(boss||TM){PK.list=[];PK.tgt=null;PK.walk=false;return r}
+ if(!c||!pkAlive().length)pkWave();PK.list=PK.list.filter(m=>!m.dead);pkPick();return r}}
+{const _k=kill;kill=function(){if(!boss&&!TM&&PK.tgt&&!PK.tgt.dead){PK.tgt.dead=true;PK.tgt.hp=0;pkEv({t:"die",id:PK.tgt.id});PK.cont=true}return _k.apply(this,arguments)}}
+/* 피해 무공은 붙어 있는 다른 몹에게도 같은 피해 */
+{const _hx=hitX;hitX=function(d,col,cr){if(!TM&&!boss&&col==="#e0b25a"&&PK.tgt){const dd=cr?d*critD()/100:d,v=fmt(dd)+(cr?"!":"");PK.list.forEach(m=>{if(m.dead||m===PK.tgt||m.d>0)return;m.hp-=dd;pkEv({t:"dmg",id:m.id,v,c:cr?"#ff5ac8":"#e0b25a"});if(m.hp<=0)pkKill(m)})}return _hx.apply(this,arguments)}}
+{const _t=tick;tick=function(dt){if(TM||boss||!PK.tgt||PK.tgt.dead){PK.walk=false;return _t(dt)}
+ const tg=PK.tgt,near=pkNear();PK.walk=tg.d>0;const v=(PKV+(PK.walk?PKP:0))*dt;if(PK.walk)PK.px+=PKP*dt;
+ let q=0;pkAlive().sort((x,y)=>x.ord-y.ord).forEach(m=>{const fl=near.includes(m)?0:PKQ+(q++)*70;if(m.d>fl)m.d=Math.max(fl,m.d-v)});
+ const eng=tg.d<=0;let ps,pt,mt;if(!eng){ps=pStun;pt=pT;mt=mT;pStun=1e9;mT=-1e9}
+ _t(dt);
+ if(!eng&&!TM){pStun=ps;pT=pt;mT=mt}
+ if(TM||boss||!PK.tgt)return;PK.tgt.hp=mhp;
+ PK.list.forEach(m=>{if(m.dead||m===PK.tgt||m.d>0)return;m.t+=dt;if(m.t>=PKINT){m.t=0;pkEv({t:"atk",id:m.id});const c=MCF[m.k],w=c?c.atk.slice(0,c.hf-1).reduce((a,b)=>a+b,0)/aSpd("atk"):300;
+  setTimeout(()=>{if(TM||boss||m.dead||php<=0)return;const d=Math.max(1,mAtk()-st().def*.5);php-=d;pop("pl","-"+fmt(d),"#ff7a6a")},w)}})}}
+</script>
+<script>
+/* ── 가로 화면 셸 ── */
+(function(){
+const LW=960,LH=540,lst=$("lst"),lcv=$("lcv"),g=lcv.getContext("2d");let LDPR=1,land=false;
+const MOVE=[".stgctl","#bnav","#panel","#tbc","#tnote","#bnr","#spd"].map(q=>document.querySelector(q)).filter(Boolean).map(el=>{const ph=document.createComment("land");el.parentNode.insertBefore(ph,el);return{el,ph}});
+function pref(){try{return localStorage.getItem("wuxiaLand")}catch(e){return null}}
+function setPref(v){try{localStorage.setItem("wuxiaLand",v)}catch(e){}}
+function wantLand(){const p=pref();if(p==="port")return false;if(p==="land")return true;return innerWidth>innerHeight*1.15}
+function apply(){const w=wantLand();document.body.classList.toggle("canland",innerWidth>innerHeight*1.15||pref()==="port");
+ if(w!==land){land=w;document.body.classList.toggle("land",land);
+  if(land){const sb=$("lsb");MOVE.forEach(({el})=>{if(el.id==="panel"||el.id==="tbc")sb.appendChild(el);else if(el.id==="bnav"||el.classList.contains("stgctl")||el.id==="spd"||el.id==="bnr"||el.id==="tnote")lst.appendChild(el)})}
+  else{MOVE.forEach(({el,ph})=>ph.parentNode.insertBefore(el,ph.nextSibling));document.body.classList.remove("sideon")}
+  if(typeof panel==="function")panel()}
+ const k=Math.min(innerWidth/LW,innerHeight/LH);lst.style.transform="scale("+k+")";LDPR=Math.min(2.5,(window.devicePixelRatio||1)*k);lcv.width=Math.round(LW*LDPR);lcv.height=Math.round(LH*LDPR)}
+addEventListener("resize",apply);
+$("lview").onclick=()=>{setPref("port");apply()};$("toland").onclick=()=>{setPref("land");apply()};
+/* 패널 열고 닫기: 탭을 누르면 오른쪽 패널. 같은 탭 다시 누르면 닫힘. 턴제 중엔 행동판이 자동으로 열림 */
+let sideOn=false,autoSide=false;
+function side(v){sideOn=v;document.body.classList.toggle("sideon",v&&land)}
+$("bnav").addEventListener("click",e=>{if(!land)return;const b=e.target.closest("button[data-n]");if(!b||e.target.closest(".ib"))return;const n=+b.dataset.n;if(sideOn&&scr===n&&!TM){side(false);return}side(true);autoSide=false},true);
+$("lsx").onclick=()=>{side(false)};
+$("lpurse").onclick=()=>$("purse").click();
+setInterval(()=>{{const b=document.querySelector('#bnav button[data-n="'+scr+'"]'),t=TM?"행동 선택":b?[...b.childNodes].filter(n=>!(n.classList&&n.classList.contains("ib"))).map(n=>n.textContent).join("").trim():"";const e=$("lsht");if(e&&e.textContent!==t)e.textContent=t}document.body.classList.toggle("tmon",!!TM);if(!land)return;if(TM&&!sideOn){side(true);autoSide=true}if(!TM&&autoSide){side(false);autoSide=false}},200);
+/* HUD 갱신 */
+function hud(){if(!land)return;const p=st();$("lnm").textContent=S.nm||"무명";$("llv").textContent="Lv."+S.lv;$("lrl").textContent=realmOf();$("lrc").textContent=AVC[S.realm];
+ $("lface").style.backgroundImage="url(char/"+chK()+"_face.webp)";$("lhp").firstChild.style.width=Math.max(0,Math.min(100,php/p.max*100))+"%";$("lhpt").textContent="체력 "+fmt(Math.max(0,php))+"/"+fmt(p.max);
+ $("lxp").firstChild.style.width=Math.min(100,S.exp/need(S.lv)*100)+"%";$("lcp").textContent=fmt(cpVal());$("lsv").textContent=S.dev?"무제한":fmt(S.silver);
+ $("lsn").textContent=stName(S.stage);$("lkt").textContent=TM?(TM.kind==="boss"?"보스전":"비경"):boss?"보스":"처치 "+S.kills+"/50";$("lkb").firstChild.style.width=(TM?100:Math.min(100,S.kills/49*100))+"%";$("lkb").classList.toggle("boss",!!(boss||TM));
+ const L=$("log");$("llog").innerHTML=L?[...L.children].slice(0,2).map(d=>"<div>"+d.innerHTML+"</div>").join(""):"";
+ $("lsk").innerHTML=S.slots.map(s=>{if(s<0)return'<div class="e"></div>';const mx=SK[s][3]*rf().cd,p2=Math.max(0,Math.min(100,(cd[s]||0)/mx*100));return'<div title="'+SK[s][0]+'" style="background-image:var(--icon-skill-'+ICS[s]+')"><i style="--p:'+p2+'%"></i></div>'}).join("")}
+setInterval(hud,200);
+/* ── 전투 그리기: 본 게임의 애니메이션 상태(an·ma·ba)와 처치·피해 이벤트를 읽어 벨트스크롤로 표현 ── */
+/* 겹침 방지: 대기 그림의 앞쪽 끝(기준점에서의 거리, CSS px)을 재서 서로 닿지 않는 간격을 계산 */
+const EXT={"m":{"bandit":47.6,"ronin":29.3,"heifeng":55.4,"mojiao":44.3,"dog":68.1,"wolf":93.3,"snake":34.4},"b":[40.9,36.4,34.8,33.8,36.4,23.0,36.2,36.4,33.3,34.0,34.5]},PRX=60,gapOf=(kind,key,r,y)=>Math.round((PRX+(kind==="b"?(EXT.b[key]||36)*(r||1):(EXT.m[key]||50)))*depth(y)+(kind==="b"?28:36));
+const LT=380,LB=505,BS=1.9,depth=y=>BS*(.9+.16*(y-LT)/(LB-LT));
+const IM={};function im(p){let i=IM[p];if(!i){i=new Image();i.src=p;IM[p]=i}return i.complete&&i.naturalWidth?i:null}
+let cam=0,shk=0,shkT=0;const PV={x:300,y:452,walk:false,fl:0,wt:0,st:0},R=new Map(),nums=[],fxv=[];let bossV=null,lastBg="",pxSeen=null,evN=0;
+const GAPD=[0,80,170,270],GAPS=[0,45,100,160],SLOTY=[0,-34,40],SLOTX=[0,92,52];
+/* 몹 그림의 몸 가운데(기준점에서 앞쪽으로의 거리)와 머리 높이: 체력바·숫자를 몸 위에 맞추려고 잰 값 */
+const MCTR={"bandit":[21.3,89.2],"ronin":[3.6,93.0],"heifeng":[25.9,89.8],"mojiao":[16.8,91.9],"dog":[26.8,44.9],"wolf":[37.6,72.7],"snake":[10.2,37.2]},cxOf=o=>o.x-(MCTR[o.k]?MCTR[o.k][0]:15)*depth(o.y);
+/* 몹 화면 객체: 논리(PK.list)의 몹 하나당 하나. 위치는 '붙는 자리 + 남은 거리 d'로 계산 */
+function robj(m){let o=R.get(m.id);if(!o){const qy=LT+15+Math.random()*(LB-LT-25);o={id:m.id,k:m.k,x:PV.x+gapOf("m",m.k,1,qy)+m.d+20,y:qy,qy,slot:-1,z:0,vz:0,vx:0,alpha:0,fl:0,hit:0,st:"live",a:{m:"idle",i:Math.floor(Math.random()*6),t:Math.random()*300},mv:false,ld:m.d,wt:Math.random()*3,step:0};R.set(m.id,o)}return o}
+function aPlay(o,m){if(MCF[o.k]&&MCF[o.k][m])o.a={m,i:0,t:0}}
+function aStep(o,dt){const c=MCF[o.k];if(!c)return;let D=c[o.a.m]||c.idle;o.a.t+=dt*1000*(o.a.m==="idle"?1:aSpd("atk"));while(o.a.t>=D[o.a.i]){o.a.t-=D[o.a.i];o.a.i++;if(o.a.i>=D.length){o.a.i=0;if(o.a.m!=="idle"){o.a.m="idle";D=c.idle}}}}
+function die(o){if(o.st!=="live")return;o.st="dead";o.vz=360;o.vx=160;o.z=Math.max(1,o.z);o.dt=0;o.fl=.15;combo()}
+function headY(o){return o.y-(MCTR[o.k]?MCTR[o.k][1]:90)*depth(o.y)-(o.z||0)}
+{const _k=kill;kill=function(){if(boss&&bossV){bossV.dead=1}return _k.apply(this,arguments)}}
+let cmb=0,cmbT=0;function combo(){cmb++;cmbT=1.6}
+const _ph=window.popHook;window.popHook=function(id,txt,col){if(_ph)_ph(id,txt,col);if(!land)return;const t=String(txt);const isP=id==="pl";
+ const big=/!/.test(t)||/강타|폭발|삼연참|광폭/.test(t);let x,y;if(isP){x=PV.x;y=PV.y-200}else{let o;if(TM||boss){o=bossV;if(!o)return;x=o.x;y=o.y-220*(o.r||1)}else{o=PK.tgt&&R.get(PK.tgt.id);if(!o)return;x=cxOf(o);y=headY(o)-54}
+  if(/^[\d]|[만억조경]/.test(t)&&!/^\+/.test(t)){o.fl=.12;spark(TM||boss?x-14:x,TM||boss?o.y-90*(o.r||1):o.y-(MCTR[o.k]?MCTR[o.k][1]*.55:50)*depth(o.y)-(o.z||0),/!$/.test(t)?"#ffd36b":"#fff2c8");if(!(TM||boss))o.hit=.25;cmbT=1.6;if(/!$/.test(t))shake(4,.12)}}
+ numPush({x:x+(Math.random()*30-15),y,t:0,v:t,col:col||"#fff",big})};
+/* 숫자가 겹치지 않게: 비슷한 자리에 막 뜬 숫자가 있으면 그만큼 위로 쌓음 */
+function numPush(n){const k=nums.filter(o=>o.t<.35&&!o.sk&&Math.abs(o.x-n.x)<90&&Math.abs(o.y0-n.y)<60).length;n.y0=n.y;n.y-=k*26;nums.push(n)}
+function spark(x,y,c){for(let i=0;i<8;i++){const a=Math.random()*6.28,s=150+Math.random()*260;fxv.push({t:"sp",x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:.26,age:0,c})}fxv.push({t:"ring",x,y,life:.2,age:0,c})}
+function dust(x,y,dir){for(let i=0;i<3;i++)fxv.push({t:"dust",x:x-dir*(6+Math.random()*10),y:y-2,vx:-dir*(30+Math.random()*40),vy:-(10+Math.random()*20),life:.45,age:0,r:5+Math.random()*5})}
+function shake(a,t){shk=Math.max(shk,a);shkT=Math.max(shkT,t)}
+/* 무공 연출 (화면용): 이름 + 무공별 효과. 실제 피해는 무리 계산(pack)에서 */
+const SKFX=["beam","heal","wave","slash","fist","petal","drain","palm","aura","multi","heaven"];
+{const _say=say;say=function(n){_say(n);if(!land)return;const i=SK.findIndex(s=>s[0]===n);if(i<0)return;nums.push({x:PV.x,y:PV.y-285,t:0,v:n,col:"#ffe9a8",big:true,sk:1});const k=SKFX[i];fxv.push({t:k,x:PV.x,y:PV.y,life:k==="heaven"?1.3:.6,age:0});if(k==="heaven"){shake(10,.4)}
+ if(!TM&&!boss&&(k==="heaven"||k==="petal"))R.forEach(o=>{if(o.st==="live"&&o.slot>=0)o.vz=k==="heaven"?520:260})}}
+/* 프레임 */
+function sheetOf(kind,key,m){if(kind==="p")return{p:"char/"+chK()+"_"+m+".webp",n:aDur(m).length,c:CC};if(kind==="m"){const mm=m==="attack"?"atk":m;return{p:"mob/"+key+"_"+mm+".webp",n:MCF[key][mm].length,c:MCF[key]}}return{p:bPath(key,m),n:BCF[key][m].length,c:BCF[key]}}
+/* 걷기 그림(8칸, 칸당 90ms): char/{외형}_walk.webp · mob/{종류}_walk.webp 가 있으면 그 시트(칸 크기는 대기 그림과 같음)를 쓰고, 없으면 대기 그림을 빠르게 돌리며 몸을 들썩·기울여 걷는 느낌을 냄 */
+function walkSheet(kind,key){const base=kind==="p"?"char/"+chK():"mob/"+key,W=im(base+"_walk.webp"),I=im(base+"_idle.webp");if(!W||!I)return null;return{I:W,n:Math.max(1,Math.round(W.naturalWidth/(I.naturalWidth/6))),c:kind==="p"?CC:MCF[key]}}
+function spr(kind,key,m,i,x,y,s,face,alpha,fl,tf){let sh,I;if(m==="walk"){const w=walkSheet(kind,key);if(w){sh={n:w.n,c:w.c};I=w.I;i=i%w.n}else{m="idle"}}if(!I){sh=sheetOf(kind,key,m);I=im(sh.p)}
+ g.save();g.globalAlpha=.32*(alpha??1);g.fillStyle="#000";g.beginPath();g.ellipse(x,y+2,(kind==="b"?44:28)*s/1.9,(kind==="b"?11:7)*s/1.9,0,0,6.28);g.fill();g.restore();if(!I)return;const fw=I.naturalWidth/sh.n,c=sh.c,fi=Math.min(sh.n-1,i||0);
+ g.save();g.globalAlpha=alpha??1;g.translate(x,y-(tf&&tf.bob||0));g.scale(face,1);if(tf){if(tf.rot)g.rotate(tf.rot);if(tf.sy)g.scale(1/Math.sqrt(tf.sy),tf.sy)}g.drawImage(I,fi*fw,0,fw,I.naturalHeight,-c.ax*s,-c.ay*s,c.fw*s,c.fh*s);if(fl>0){g.globalCompositeOperation="lighter";g.globalAlpha=Math.min(1,fl*7)*.75;g.drawImage(I,fi*fw,0,fw,I.naturalHeight,-c.ax*s,-c.ay*s,c.fw*s,c.fh*s)}g.restore()}
+/* 걷기 동작 계산 (그림이 없을 때의 대체 동작 포함) */
+const LOWK={dog:1,wolf:1,snake:1};
+function walkTf(kind,key,wt,s){if(walkSheet(kind,key))return null;const ph=wt*Math.PI*2*2.3;if(kind==="m"&&key==="snake")return{bob:0,rot:0,sy:1+.04*Math.sin(ph)};const low=kind==="m"&&LOWK[key];return{bob:Math.abs(Math.sin(ph))*(low?3:5)*s/1.9,rot:(low?.02:.055)+Math.sin(ph*2)*.012,sy:1-.025*Math.abs(Math.cos(ph))}}
+function walkFrame(kind,key,wt){return walkSheet(kind,key)?Math.floor(wt/.09):Math.floor(wt/.11)%6}
+function stepDust(o,kind,key,x,y,dir){const st=walkSheet(kind,key)?Math.floor(o.wt/.09/4):Math.floor(o.wt*2.3*2);if(st!==o.step){o.step=st;if(!(kind==="m"&&key==="snake"))dust(x,y,dir)}}
+const MIDL=[350,290,300,375,335,350];
+let lastT=performance.now();
+function frame(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;requestAnimationFrame(frame);if(!land)return;
+ // 배경
+ const ar=$("arena"),art=ar?getComputedStyle(ar).getPropertyValue("--art").trim():"",ok=ar&&ar.classList.contains("img")&&art;const bgk=ok?art:"none";if(bgk!==lastBg){lastBg=bgk;["lfar","lfloor"].forEach(id=>{const e=$(id);e.style.backgroundImage=ok?art:"none";e.classList.toggle("none",!ok)})}
+ const sideW=sideOn?452:0,cx0=sideOn?150:300;
+ // 잡몹 무리: 논리 상태를 그대로 따라감
+ const mobFight=!TM&&!boss,byId=new Map();
+ if(mobFight){if(pxSeen===null)pxSeen=PK.px;PV.bx=(PV.bx??PV.x)+PK.px-pxSeen;pxSeen=PK.px;PV.x+=(PV.bx-PV.x)*Math.min(1,dt*12);PV.walk=PK.walk;
+  PK.ev.forEach(e=>{if(e.n<=evN)return;evN=e.n;const o=R.get(e.id);if(!o)return;
+   if(e.t==="die")die(o);else if(e.t==="atk"){aPlay(o,"atk")}else if(e.t==="dmg"){o.fl=.12;if(o.a.m==="idle")aPlay(o,"hit");spark(cxOf(o),o.y-(MCTR[o.k]?MCTR[o.k][1]*.55:50)*depth(o.y)-(o.z||0),"#fff2c8");numPush({x:cxOf(o)+(Math.random()*24-12),y:headY(o)-50,t:0,v:e.v,col:e.c,big:/!$/.test(e.v)})}});
+  const alive=pkAlive(),near=pkNear();alive.forEach(m=>byId.set(m.id,m));
+  const used=new Set();near.forEach(m=>{const o=robj(m);if(o.slot>=0)used.add(o.slot)});
+  alive.forEach(m=>{const o=robj(m);if(!near.includes(m))o.slot=-1});
+  near.forEach(m=>{const o=R.get(m.id);if(o.slot<0){const f=[0,1,2].find(k=>!used.has(k));o.slot=f??0;used.add(o.slot)}});
+  alive.forEach(m=>{const o=R.get(m.id);const wy=o.slot>=0?PV.y+SLOTY[o.slot]:o.qy,wx=PV.x+gapOf("m",o.k,1,wy)+(o.slot>=0?SLOTX[o.slot]:0)+m.d;
+   if(m.d<o.ld-.01)o.mvT=.25;else o.mvT=(o.mvT||0)-dt;o.mv=o.mvT>0;o.ld=m.d;o.x+=(wx-o.x)*Math.min(1,dt*10);o.y+=(wy-o.y)*Math.min(1,dt*3);o.alpha=Math.min(1,o.alpha+dt*3);if(o.mv)o.wt+=dt;else o.wt=0});
+  R.forEach(o=>{if(o.st==="live"&&!byId.has(o.id))die(o)})}
+ else{PV.walk=false;pxSeen=PK.px;PV.bx=null;evN=PK.en;R.forEach(o=>{if(o.st==="live")o.st="flee"})}
+ // 보스: 걷지 않음. 처음부터 싸우는 거리에 나타남
+ const bKey=()=>{const b=TM&&TM.kind==="boss"?TM.E.ab:TM?(TM.k+2)%10:bIdx();return ba.b>=0?ba.b:Math.min(b,9)};
+ if(boss||TM){const key=TM?"T"+TM.kind+TM.k:"B"+bIdx();if(!bossV||bossV.key!==key){const b=TM&&TM.kind==="boss"?TM.E.ab:TM?(TM.k+2)%10:bIdx(),r=BD[Math.min(b,10)]?BD[Math.min(b,10)][1]:1,y=(LT+LB)/2+12;bossV={key,x:0,y,r,fl:0,dead:0,al:0};bossV.x=PV.x+gapOf("b",bKey(),r,y)+(TM?(sideOn?GAPS:GAPD)[TM.d]:10)}}else bossV=null;
+ if(TM&&bossV){const mg=gapOf("b",bKey(),bossV.r,bossV.y),gx=bossV.x-mg-(sideOn?GAPS:GAPD)[TM.d];PV.x+=(gx-PV.x)*Math.min(1,dt*6)}
+ else if(bossV){const mg=gapOf("b",bKey(),bossV.r,bossV.y)+10;if(bossV.x-PV.x<mg)bossV.x=PV.x+mg}
+ if(bossV)bossV.al=Math.min(1,bossV.al+dt*2.5);
+ if(PV.walk)PV.wt+=dt;else PV.wt=0;
+ let tc=TM&&bossV?(PV.x+bossV.x)/2-(sideOn?(LW-sideW)/2+10:440):PV.x-cx0;if(bossV){tc=Math.max(tc,bossV.x-(LW-sideW-95));tc=Math.min(tc,PV.x-70)}cam+=(tc-cam)*Math.min(1,dt*3.5);
+ // 몹 움직임·애니메이션
+ R.forEach(o=>{o.fl=Math.max(0,(o.fl||0)-dt);o.hit=Math.max(0,(o.hit||0)-dt);aStep(o,dt);
+  if(o.z>0||o.vz){o.z=Math.max(0,(o.z||0)+(o.vz||0)*dt);o.vz=(o.vz||0)-1500*dt;if(o.z<=0){o.vz=0;o.z=0}}
+  if(o.st==="dead"){o.x+=(o.vx||0)*dt;o.vx=(o.vx||0)*.92;o.dt+=dt;if(o.dt>.45)o.alpha-=dt*2.4}
+  if(o.st==="flee"){o.x+=200*dt;o.alpha-=dt*1.2;o.mv=true;o.wt+=dt}});
+ R.forEach((o,id)=>{if((o.st!=="live"&&o.alpha<=0)||o.x<cam-250)R.delete(id)});
+ // 효과·숫자
+ fxv.forEach(f=>{f.age+=dt;if(f.vx!=null){f.x+=f.vx*dt;f.y+=f.vy*dt;f.vx*=.9;f.vy*=.9}});for(let i=fxv.length-1;i>=0;i--)if(fxv[i].age>=fxv[i].life)fxv.splice(i,1);
+ nums.forEach(n=>n.t+=dt);for(let i=nums.length-1;i>=0;i--)if(nums[i].t>.9)nums.splice(i,1);
+ cmbT-=dt;if(cmbT<=0)cmb=0;shkT-=dt;if(shkT<=0)shk=0;if(bossV)bossV.fl=Math.max(0,bossV.fl-dt);
+ // 그리기
+ g.setTransform(LDPR,0,0,LDPR,0,0);g.clearRect(0,0,LW,LH);const sx=shk?(Math.random()*2-1)*shk:0,sy=shk?(Math.random()*2-1)*shk*.6:0;g.translate(sx,sy);
+ $("lfar").style.backgroundPosition=(-cam*.35)+"px 0";$("lfloor").style.backgroundPosition=(-cam)+"px 0";
+ const L=[],tg=mobFight&&PK.tgt&&!PK.tgt.dead?PK.tgt:null;R.forEach(o=>L.push({y:o.y,f:()=>{const isT=tg&&o.id===tg.id&&o.st==="live",m=byId.get(o.id),s=depth(o.y),x=o.x-cam;let mm,mi,tf=null;
+   if(o.st==="live"&&o.mv&&!(isT&&ma.m!=="idle")&&o.a.m==="idle"){mm="walk";mi=walkFrame("m",o.k,o.wt);tf=walkTf("m",o.k,o.wt,s);stepDust(o,"m",o.k,x+cam,o.y,-1)}
+   else if(o.st==="flee"){mm="walk";mi=walkFrame("m",o.k,o.wt);tf=walkTf("m",o.k,o.wt,s)}
+   else if(isT){mm=ma.m;mi=ma.i}else{mm=o.a.m;mi=o.a.i}
+   spr("m",o.k,mm,mi,x,o.y-(o.z||0),s,o.st==="flee"?1:-1,o.alpha,o.fl,tf);
+   if(o.st==="live"&&m&&(isT||m.d<=0)){const w=isT?56:44,bx=cxOf(o)-cam-w/2,by=headY(o)-14,hp=isT?mhp/mmax:m.hp/m.max;g.globalAlpha=o.alpha;g.fillStyle="rgba(0,0,0,.6)";g.fillRect(bx-1,by-1,w+2,isT?7:6);g.fillStyle=isT?"#ce6654":"#a8584a";g.fillRect(bx,by,w*Math.max(0,Math.min(1,hp)),isT?5:4);
+    if(isT){g.font='700 12px "Noto Sans KR"';g.textAlign="center";g.lineWidth=3;g.strokeStyle="#000";g.strokeText(m.name,bx+w/2,by-5);g.fillStyle="#f6e9cf";g.fillText(m.name,bx+w/2,by-5)}g.globalAlpha=1}}}));
+ if(bossV){const b=TM&&TM.kind==="boss"?TM.E.ab:TM?(TM.k+2)%10:bIdx(),real=ba.b>=0,r=BD[b%11]?BD[Math.min(b,10)][1]:1;bossV.r=r;L.push({y:bossV.y,f:()=>{const m=real?ba.m:"idle",i=real?ba.i:Math.floor(now/150)%6,bb=real?ba.b:Math.min(b,9);spr("b",bb,m,i,bossV.x-cam,bossV.y,depth(bossV.y)*r,-1,bossV.al,bossV.fl);
+   const nm=TM?TM.E.name:BOSSN[b];const y=Math.max(TM?168:112,bossV.y-BCF[bb].ay*depth(bossV.y)*r-16),w=120,x=Math.min(LW-sideW-12-w,bossV.x-cam-w/2);g.fillStyle="rgba(0,0,0,.65)";g.fillRect(x-1,y-1,w+2,8);g.fillStyle="#ce6654";g.fillRect(x,y,w*Math.max(0,mhp/mmax),6);g.font='800 14px "Noto Serif KR",serif';g.textAlign="center";g.lineWidth=3.5;g.strokeStyle="#000";const nx=Math.min(LW-sideW-12-g.measureText(nm).width/2,bossV.x-cam);g.strokeText(nm,nx,y-6);g.fillStyle="#ffb39e";g.fillText(nm,nx,y-6);
+   if(!real&&TM&&TM.kind==="dg"){g.font='600 11px "Noto Sans KR"';g.fillStyle="#c3ad92";g.fillText("(비경 보스 그림 준비 중 · 임시)",bossV.x-cam,bossV.y+22)}
+   fxDraw($("mo"),bossV.x-cam,bossV.y,depth(bossV.y)*r,now)}})}
+ L.push({y:PV.y,f:()=>{const s=depth(PV.y);let m=an.m,i=an.i,tf=null;if(PV.walk&&m==="idle"){m="walk";i=walkFrame("p",0,PV.wt);tf=walkTf("p",0,PV.wt,s);stepDust(PV,"p",0,PV.x,PV.y,1)}spr("p",0,m,i,PV.x-cam,PV.y,s,1,1,PV.fl,tf);fxDraw($("pl"),PV.x-cam,PV.y,s,now)}});
+ L.sort((a,b)=>a.y-b.y).forEach(o=>o.f());
+ // 무공 효과
+ fxv.forEach(f=>{const k=f.age/f.life,x=f.x-cam;g.save();
+  if(f.t==="sp"){g.strokeStyle=f.c;g.globalAlpha=1-k;g.lineWidth=2.5;g.beginPath();g.moveTo(x,f.y);g.lineTo(x-f.vx*.04,f.y-f.vy*.04);g.stroke()}
+  else if(f.t==="ring"){g.strokeStyle=f.c;g.globalAlpha=1-k;g.lineWidth=3*(1-k)+1;g.beginPath();g.arc(x,f.y,8+55*k,0,6.28);g.stroke()}
+  else if(f.t==="wave"||f.t==="beam"){const px=x+60+k*600;g.globalAlpha=1-k*.6;const gr=g.createLinearGradient(px-120,0,px+20,0);gr.addColorStop(0,"rgba(120,200,255,0)");gr.addColorStop(1,f.t==="beam"?"rgba(255,240,200,.95)":"rgba(220,245,255,.95)");g.fillStyle=gr;g.beginPath();if(f.t==="beam"){g.fillRect(px-140,f.y-112,160,6)}else{g.moveTo(px+20,f.y-100);g.quadraticCurveTo(px-20,f.y-170,px-100,f.y-180);g.quadraticCurveTo(px-40,f.y-130,px-50,f.y-100);g.quadraticCurveTo(px-40,f.y-70,px-100,f.y-20);g.quadraticCurveTo(px-20,f.y-30,px+20,f.y-100);g.fill()}}
+  else if(f.t==="palm"||f.t==="fist"){g.globalAlpha=(1-k)*.9;const gr=g.createRadialGradient(x+90,f.y-95,5,x+90,f.y-95,120);gr.addColorStop(0,"rgba(255,230,150,.95)");gr.addColorStop(.5,"rgba(255,170,60,.45)");gr.addColorStop(1,"rgba(255,120,0,0)");g.fillStyle=gr;g.beginPath();g.ellipse(x+90+90*k,f.y-95,(f.t==="fist"?50:80)+50*k,60+30*k,0,0,6.28);g.fill()}
+  else if(f.t==="slash"||f.t==="multi"){g.globalAlpha=1-k;g.strokeStyle="rgba(255,250,230,.95)";g.lineWidth=7*(1-k)+2;const n=f.t==="multi"?3:1;for(let j=0;j<n;j++){g.beginPath();g.arc(x+70+j*30,f.y-70-j*20,85,-1.7+k*.6+j*.5,.3+k*.6+j*.5);g.stroke()}}
+  else if(f.t==="petal"){for(let j=0;j<10;j++){g.globalAlpha=1-k;g.fillStyle="#ffb3cf";g.save();g.translate(x+60+((j*53)%180),f.y-60-((j*37)%150)+k*40);g.rotate(f.age*6+j);g.beginPath();g.ellipse(0,0,6,3,0,0,6.28);g.fill();g.restore()}}
+  else if(f.t==="dust"){g.globalAlpha=(1-k)*.45;g.fillStyle="#cbb79a";g.beginPath();g.arc(x,f.y,f.r*(1+k*1.4),0,6.28);g.fill()}
+  else if(f.t==="heal"||f.t==="aura"){g.globalAlpha=(1-k)*.8;g.strokeStyle=f.t==="heal"?"#9fe0b8":"#ffe9a8";g.lineWidth=4;g.beginPath();g.ellipse(x,f.y-4,40+50*k,12+12*k,0,0,6.28);g.stroke();g.globalAlpha=(1-k)*.35;g.fillStyle=g.strokeStyle;g.fillRect(x-30,f.y-200,60,200)}
+  else if(f.t==="drain"){g.globalAlpha=1-k;g.strokeStyle="#c38cff";g.lineWidth=3;for(let j=0;j<6;j++){const a=j*1.05+k*6;g.beginPath();g.arc(x+120,f.y-100,30+40*(1-k),a,a+1);g.stroke()}}
+  else if(f.t==="heaven"){g.globalAlpha=Math.min(1,(1-k)*1.6)*.55;const gr=g.createLinearGradient(0,0,0,LH);gr.addColorStop(0,"rgba(255,220,140,.9)");gr.addColorStop(1,"rgba(180,40,20,.2)");g.fillStyle=gr;g.fillRect(-20,-20,LW+40,LH+40);const pw=60+260*k;g.globalAlpha=Math.min(1,(1-k)*1.6);const g2=g.createLinearGradient(x+250-pw,0,x+250+pw,0);g2.addColorStop(0,"rgba(255,230,160,0)");g2.addColorStop(.5,"rgba(255,248,220,.95)");g2.addColorStop(1,"rgba(255,230,160,0)");g.fillStyle=g2;g.fillRect(x+250-pw,-20,pw*2,LH*.8)}
+  g.restore()});
+ // 숫자
+ nums.forEach(n=>{const k=n.t/.9;g.save();g.globalAlpha=k<.7?1:(1-k)/.3;const sc=n.t<.08?1.5-n.t*6:1;g.translate(n.x-cam,n.y-40*k);g.scale(sc,sc);g.font=(n.big?"800 26px":"800 20px")+' "Noto Serif KR",serif';g.textAlign="center";g.lineWidth=5;g.strokeStyle="#151312";g.strokeText(n.v,0,0);g.fillStyle=n.col;g.fillText(n.v,0,0);g.restore()});
+ if(cmb>=3){g.save();g.textAlign="right";g.font='800 44px "Noto Serif KR",serif';g.lineWidth=6;g.strokeStyle="#3a1c08";const x=LW-sideW-24,cy=sideOn?150:215;g.strokeText(cmb,x,cy);g.fillStyle="#ffe9a8";g.fillText(cmb,x,cy);g.font='800 14px "Noto Sans KR"';g.fillStyle="#d2ab66";g.fillText("HIT",x,cy+20);g.restore()}
+}
+/* 상태 효과 그림 (본 게임 fx 요소를 읽어 캔버스에) */
+function fxDraw(unit,x,y,s,now){const w=unit&&unit.querySelector(".bfxw");if(!w)return;[...w.children].forEach(c=>{const f=c.dataset.f,I=im("fx/"+f+".webp");if(!I)return;const fi=Math.floor(now/100)%6,fw=I.naturalWidth/6,sz=(f==="enrage"?110:f==="stun"||f==="heavy_warn"?48:80)*s/1.9;let cy=y-90*s/1.9;if(f==="enrage")cy=y-sz/2+6;if(f==="stun")cy=y-215*s/1.9;if(f==="heavy_warn")cy=y-140*s/1.9;g.save();if(f==="enrage")g.globalCompositeOperation="screen";g.globalAlpha=.9;g.drawImage(I,fi*fw,0,fw,I.naturalHeight,x-sz/2-(f==="heavy_warn"?40:0),cy-sz/2,sz,sz);g.restore()})}
+apply();requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
